@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIMA Training · Gimnasio</title>
+<meta name="claude:search" content="Página web sobria y profesional de un gimnasio, en negro y blanco con acento morado: portada con el logo, disciplinas de pesas, box, funcional y cardio, tabla de planes y precios de membresía, proceso de inscripción y acceso con número de socio, suplementos, horarios y contacto. Sitio de una sola página tipo landing page de gym premium.">
+<meta name="description" content="CIMA Training: pesas, box y entrenamiento funcional. Planes desde una visita hasta anualidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, seguro, premium; un club de entrenamiento serio, no un anuncio.
+   IDEA: la señalética de un gym de alto nivel: placas negras, tipografía condensada, una sola luz morada.
+   PICTURE: el logo de CIMA enmarcado como fotografía en la portada.
+   COLOUR and TYPE: negro, blanco roto y morado sólido de acento; Archivo condensada + Inter.
+   LAYOUT: portada dividida, bandas negras y una banda clara para precios, líneas finas, mucho aire. */
+:root{color-scheme:dark;--bk:#0b0a0d;--bk2:#141217;--ln:#ffffff1a;--wh:#f5f3f7;--mut:#a29fa8;--pur:#7c3aed;--pur2:#a77bff;--ink:#16141a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bk);color:var(--wh);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,'Arial Narrow',system-ui,sans-serif;font-stretch:72%;font-weight:800;margin:0;line-height:1;text-wrap:balance;text-transform:uppercase}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(72px,10vw,128px) 0}
+.lab{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--pur2);margin-bottom:18px}
+.lab::before{content:"";width:28px;height:2px;background:var(--pur)}
+.h2{font-size:clamp(40px,5.6vw,68px);margin-bottom:18px}
+.lead{color:var(--mut);max-width:58ch;margin:0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid #ffffff40;background:transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:#fff}
+.btn.pri{background:var(--pur);border-color:var(--pur);color:#fff}
+.btn.pri:hover{background:#6a2bd6}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--pur2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:#0b0a0df2;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:38px;border-radius:3px}
+.brand b{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:22px;letter-spacing:.02em}
+.brand span{font-size:12px;color:var(--mut);display:block;line-height:1}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:10px 14px;text-decoration:none;color:#d8d5dc;font-weight:500;font-size:15px}
+.nav ul a:hover{color:#fff}
+.nav .btn{min-height:42px;padding:8px 20px;font-size:15px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--ln);border-radius:4px;width:46px;height:46px;color:#fff;cursor:pointer}
+.burger svg{width:22px;height:22px}
+@media(max-width:900px){.nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--bk);border-bottom:1px solid var(--ln);padding:8px 20px 18px}.nav ul.on{display:flex}.nav ul a{padding:14px 0;border-bottom:1px solid var(--ln)}.burger{display:grid;place-items:center}.nav .cta{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="#inicio"><img src="logo-sq.jpg" alt=""><div><b>CIMA TRAINING</b><span>Gimnasio</span></div></a>
+ <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <ul id="menu"><li><a href="#disciplinas">Disciplinas</a></li><li><a href="#planes">Planes</a></li><li><a href="#membresia">Membresía</a></li><li><a href="#suplementos">Suplementos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+ <a class="btn pri cta" href="#planes">Inscríbete</a>
+</div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+.hero .wrap.sw{display:block;padding-top:0;padding-bottom:0}
+.hero h1{font-size:clamp(58px,8.4vw,116px);line-height:.92}
+.hero h1 em{font-style:normal;color:var(--pur2)}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:#cfcbd5;max-width:46ch;margin:28px 0 36px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.ph{position:relative;aspect-ratio:968/600;border-radius:6px;overflow:hidden;background:#000 url(logo.jpg) center 30%/cover no-repeat;border:1px solid var(--ln)}
+.ph figcaption{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#d8d5dc}
+.ph figcaption b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.stats div{padding:26px 24px;border-left:1px solid var(--ln)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:30px;text-transform:uppercase;line-height:1.1}
+.stats span{color:var(--mut);font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ph{aspect-ratio:968/600}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0;padding-left:0;border-top:1px solid var(--ln)}.stats div:nth-child(-n+2){border-top:0}}
+</style>
+<section class="hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <div class="lab">Pesas · Box · Funcional · Cardio</div>
+   <h1>Fuerza, técnica <em>y disciplina.</em></h1>
+   <p>Un gimnasio completo para entrenar en serio: equipo de fuerza, área de box y entrenamiento funcional, con un control de membresía claro desde el primer día.</p>
+   <div class="row"><a class="btn pri" href="#planes">Ver planes</a><a class="btn" id="heroWa" href="#contacto">Contáctanos</a></div>
+  </div>
+  <figure class="ph" style="margin:0" role="img" aria-label="Logotipo de CIMA Training"></figure>
+ </div>
+ <div class="wrap sw"><div class="stats" id="stats"></div></div>
+</section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);margin-top:56px}
+.dl article{padding:34px 28px 10px 0;border-right:1px solid var(--ln);margin-right:28px}
+.dl article:last-child{border-right:0;margin-right:0}
+.dl svg{width:36px;height:36px;color:var(--pur2);margin-bottom:26px}
+.dl h3{font-size:28px;margin-bottom:12px}
+.dl p{margin:0;color:var(--mut);font-size:15px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+@media(max-width:900px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}.dl article{border-right:0;margin-right:0;padding-right:20px;border-bottom:1px solid var(--ln);padding-bottom:28px}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="disciplinas"><div class="wrap">
+ <div class="head"><div><div class="lab">Disciplinas</div><h2 class="h2">Un gimnasio, cuatro formas de entrenar</h2></div><p class="lead">Tu membresía incluye todas las áreas. Combina fuerza, técnica y acondicionamiento según tus objetivos.</p></div>
+ <div class="dl">
+  <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><h3>Pesas</h3><p>Mancuernas, barras, racks y máquinas para trabajar cada grupo muscular con seguridad.</p></article>
+  <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 4h7a5 5 0 0 1 5 5v3a4 4 0 0 1-4 4H8a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2z"/><path d="M5 11h5M8 16v4h7v-4"/></svg><h3>Box</h3><p>Costales y área de técnica para mejorar coordinación, resistencia y golpeo.</p></article>
+  <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 7a3 3 0 1 1 6 0"/><path d="M7.5 9h9l1.5 8a3 3 0 0 1-3 3.5H9A3 3 0 0 1 6 17z"/></svg><h3>Funcional</h3><p>Kettlebells, cuerdas y circuitos de alta intensidad para acondicionamiento total.</p></article>
+  <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2.5-6 4 11 3-8 1.5 3H22"/></svg><h3>Cardio</h3><p>Caminadoras, bicicletas y escaladoras para calentar o completar tu sesión.</p></article>
+ </div>
+</div></section>
+
+<style>
+.light{background:var(--wh);color:var(--ink)}
+.light .lab{color:var(--pur)}
+.light .lead{color:#5d5966}
+.ptab{margin-top:56px;border-top:2px solid var(--ink)}
+.pr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,.8fr) auto;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid #16141a22}
+.pr h3{font-size:30px}
+.pr .d{color:#5d5966;font-size:14px;display:block;margin-top:6px;font-family:Inter,sans-serif}
+.pr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:#3d3945;font-size:15px}
+.pr li::before{content:"—";color:var(--pur);margin-right:8px}
+.pr .p{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:40px;white-space:nowrap;text-align:right}
+.pr .p small{font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:#5d5966}
+.pr .btn{border-color:#16141a40;color:var(--ink);min-height:46px;padding:10px 22px}
+.pr .btn:hover{border-color:var(--ink)}
+.pr.star{background:#ffffff;margin:0 -24px;padding:30px 24px;border:1px solid #16141a1a;border-left:4px solid var(--pur);border-radius:4px}
+.pr.star .btn{background:var(--pur);border-color:var(--pur);color:#fff}
+.tag{display:inline-block;margin-left:10px;vertical-align:middle;font-family:Inter,sans-serif;font-size:12px;font-weight:600;text-transform:none;color:var(--pur);border:1px solid var(--pur);border-radius:3px;padding:2px 8px}
+.pnote{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:26px;color:#5d5966;font-size:15px}
+.pnote b{color:var(--ink)}
+@media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr) auto}.pr ul{grid-column:1/-1;order:3}.pr .btn{grid-column:1/-1;order:4}.pr.star{margin:0 -14px;padding:24px 14px}}
+</style>
+<section class="band light" id="planes"><div class="wrap">
+ <div class="head"><div><div class="lab">Planes y precios</div><h2 class="h2">Elige cómo quieres entrenar</h2></div><p class="lead">Sin contratos. Pagas en recepción en efectivo, tarjeta o transferencia y recibes tu ticket con la fecha exacta de vigencia.</p></div>
+ <div class="ptab" id="plans"></div>
+ <div class="pnote" id="pnote"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--ln)}
+.steps div{position:relative;padding:44px 28px 0 0}
+.steps div::before{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:var(--bk);border:2px solid var(--pur)}
+.steps div:first-child::before{background:var(--pur)}
+.steps h3{font-size:26px;margin-bottom:10px}
+.steps p{margin:0;color:var(--mut);font-size:15px}
+.panel{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+.panel>div{padding:clamp(28px,4vw,48px)}
+.panel>div+div{border-left:1px solid var(--ln);background:var(--bk2)}
+.panel h3{font-size:34px;margin-bottom:14px}
+.panel p{margin:0;color:var(--mut)}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.chk li{display:flex;gap:14px;align-items:flex-start}
+.chk svg{width:20px;height:20px;color:var(--pur2);flex:none;margin-top:3px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}.steps::before{display:none}.panel{grid-template-columns:minmax(0,1fr)}.panel>div+div{border-left:0;border-top:1px solid var(--ln)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="membresia"><div class="wrap">
+ <div class="head"><div><div class="lab">Membresía</div><h2 class="h2">Inscribirte toma cinco minutos</h2></div><p class="lead">Cada socio queda registrado en nuestro sistema. Así siempre sabes cuándo vence tu plan y nosotros te avisamos a tiempo.</p></div>
+ <div class="steps">
+  <div><h3>Registro</h3><p>Te damos de alta en recepción y recibes tu número de socio.</p></div>
+  <div><h3>Pago</h3><p>Eliges tu plan y recibes tu ticket con la vigencia exacta.</p></div>
+  <div><h3>Acceso</h3><p>En la entrada solo das tu número de socio y pasas.</p></div>
+  <div><h3>Renovación</h3><p>Antes de que venza, te enviamos un recordatorio por WhatsApp.</p></div>
+ </div>
+ <div class="panel">
+  <div><h3>Lo que te damos como socio</h3><p>Un servicio ordenado, transparente y sin sorpresas.</p></div>
+  <div><ul class="chk">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Ticket de cada pago, también por WhatsApp</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Tu vigencia calculada al día, sin perder días pagados</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Recordatorio antes de tu fecha de vencimiento</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Historial de tus pagos y visitas en tu ficha</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<style>
+.sup{border-top:1px solid var(--ln)}
+.sup .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--ln)}
+.cats div{padding:20px 0;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.cats div:nth-child(odd){padding-right:24px;border-right:1px solid var(--ln)}
+.cats div:nth-child(even){padding-left:24px}
+.cats span{color:var(--mut);font-size:14px;font-weight:400}
+@media(max-width:860px){.sup .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cats{grid-template-columns:minmax(0,1fr)}.cats div:nth-child(n){padding:18px 0;border-right:0}}
+</style>
+<section class="band sup" id="suplementos"><div class="wrap">
+ <div><div class="lab">Suplementos</div><h2 class="h2">Nutrición deportiva en recepción</h2><p class="lead" style="margin-bottom:32px">Complementa tu entrenamiento sin salir del gym. Llévate el envase completo o pide tu servicio al terminar tu rutina.</p><a class="btn" href="#contacto">Consultar disponibilidad</a></div>
+ <div class="cats">
+  <div>Proteínas<span>Envase o scoop</span></div><div>Creatinas<span>Envase</span></div>
+  <div>Pre-entrenos<span>Envase o scoop</span></div><div>Aminoácidos<span>Envase</span></div>
+  <div>Barras proteicas<span>Pieza</span></div><div>Bebidas<span>Pieza</span></div>
+ </div>
+</div></section>
+
+<style>
+.ct{background:var(--bk2);border-top:1px solid var(--ln)}
+.ct .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ln)}
+.ct .col{padding:32px 32px 0 0}
+.ct .col+.col{padding-left:32px;border-left:1px solid var(--ln)}
+.ct h3{font-size:24px;margin-bottom:18px}
+.hr{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.hr span{font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;font-weight:600}
+.hr b{font-weight:500;color:#d8d5dc}
+.ci{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ln);text-decoration:none}
+.ci svg{width:20px;height:20px;color:var(--pur2);flex:none;margin-top:3px}
+.ci small{display:block;color:var(--mut)}
+a.ci:hover b{color:var(--pur2)}
+.ct .cta{display:grid;gap:14px;align-content:start}
+.ct .cta p{margin:0 0 8px;color:var(--mut)}
+@media(max-width:900px){.ct .grid{grid-template-columns:minmax(0,1fr)}.ct .col,.ct .col+.col{padding:32px 0;border-left:0}.ct .col+.col{border-top:1px solid var(--ln)}}
+footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--ln)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+</style>
+<section class="band ct" id="contacto"><div class="wrap">
+ <div class="head"><div><div class="lab">Visítanos</div><h2 class="h2">Horarios y contacto</h2></div><p class="lead">Ven a conocer las instalaciones o escríbenos para resolver cualquier duda antes de inscribirte.</p></div>
+ <div class="grid">
+  <div class="col"><h3>Horario</h3><div id="hours"></div></div>
+  <div class="col"><h3>Contacto</h3><div id="contact"></div></div>
+  <div class="col cta"><h3>Empieza hoy</h3><p>Tu primera visita es la mejor forma de conocernos.</p><a class="btn pri" id="ctaWa" href="#planes">Quiero inscribirme</a><a class="btn" href="#planes">Ver planes</a></div>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> CIMA Training</span><span>Pesas · Box · Funcional · Cardio</span></div></footer>
+
+<script>
+{
+/* ======= DATOS DEL GIMNASIO: edita aquí ======= */
+const GYM={
+ whatsapp:'',          // 10 dígitos, ej. '6681234567'
+ instagram:'',         // ej. 'cimatraining'
+ direccion:'',         // ej. 'Blvd. Ejemplo 123, Los Mochis, Sin.'
+ mapa:'',              // link de Google Maps (https://...)
+ inscripcion:300,
+ planes:[
+  {n:'Visita',d:'Acceso por 1 día',p:60,u:'',f:['Todas las áreas','Ideal para conocernos']},
+  {n:'Semana',d:'7 días',p:200,u:'',f:['Todas las áreas','Si estás de paso']},
+  {n:'Mensualidad',d:'1 mes',p:500,u:'/mes',f:['Acceso ilimitado','Todas las disciplinas','Recordatorio de vencimiento'],star:1},
+  {n:'Trimestre',d:'3 meses',p:1350,u:'',f:['Acceso ilimitado','Ahorro frente a 3 mensualidades']},
+  {n:'Anual',d:'12 meses',p:4800,u:'',f:['Acceso ilimitado','El menor costo por mes']}],
+ horario:[['Lunes a viernes','6:00 – 22:00'],['Sábado','7:00 – 15:00'],['Domingo','Cerrado']]
+};
+/* =============================================== */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n).toLocaleString('es-MX');
+const wa=t=>{let d=String(GYM.whatsapp).replace(/\D/g,'');if(!d)return '';if(d.length===10)d='52'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(t)};
+const link=(t,fb)=>{const l=wa(t);return l?`href="${esc(l)}" target="_blank" rel="noopener"`:`href="${fb}"`};
+$('#stats').innerHTML=[['4 áreas','Pesas, box, funcional y cardio'],['Desde '+money(GYM.planes[0].p),'Visita de un día'],[money(GYM.planes.find(p=>p.star).p)+'/mes','Mensualidad'],['Sin contratos','Paga y entrena']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('#plans').innerHTML=GYM.planes.map(p=>`<div class="pr ${p.star?'star':''}"><div><h3>${esc(p.n)}${p.star?'<span class="tag">Recomendado</span>':''}</h3><span class="d">${esc(p.d)}</span></div><ul>${p.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="p">${money(p.p)}<small>${esc(p.u)}</small></div><a class="btn" ${link('Hola, me interesa el plan '+p.n+' de CIMA Training.','#contacto')}>Elegir</a></div>`).join('');
+$('#pnote').innerHTML=`<span>Inscripción única: <b>${money(GYM.inscripcion)}</b></span><span>Efectivo, tarjeta o transferencia</span><span>Precios en pesos mexicanos</span>`;
+$('#hours').innerHTML=GYM.horario.map(([d,h])=>`<div class="hr"><b>${esc(d)}</b><span>${esc(h)}</span></div>`).join('');
+const I={wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
+const nice=d=>{d=String(d).replace(/\D/g,'').slice(-10);return d.length===10?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d};
+const w=wa('Hola, quiero información para inscribirme en CIMA Training.');
+const rows=[];
+rows.push(w?`<a class="ci" href="${esc(w)}" target="_blank" rel="noopener">${I.wa}<span><b>WhatsApp</b><small>${esc(nice(GYM.whatsapp))}</small></span></a>`:`<div class="ci">${I.wa}<span><b>WhatsApp</b><small>Pregunta en recepción</small></span></div>`);
+if(GYM.instagram)rows.push(`<a class="ci" href="https://instagram.com/${encodeURIComponent(GYM.instagram)}" target="_blank" rel="noopener">${I.ig}<span><b>Instagram</b><small>@${esc(GYM.instagram)}</small></span></a>`);
+rows.push(/^https:\/\//.test(GYM.mapa)?`<a class="ci" href="${esc(GYM.mapa)}" target="_blank" rel="noopener">${I.pin}<span><b>Ubicación</b><small>${esc(GYM.direccion||'Abrir en Google Maps')}</small></span></a>`:`<div class="ci">${I.pin}<span><b>Ubicación</b><small>${esc(GYM.direccion||'Visítanos en recepción')}</small></span></div>`);
+$('#contact').innerHTML=rows.join('');
+if(w)for(const id of ['heroWa','ctaWa']){const a=$('#'+id);a.href=w;a.target='_blank';a.rel='noopener'}
+$('#yr').textContent=new Date().getFullYear();
+const b=$('#burger'),m=$('#menu');b.addEventListener('click',()=>{const on=m.classList.toggle('on');b.setAttribute('aria-expanded',on)});m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.classList.remove('on');b.setAttribute('aria-expanded','false')}});
+}
+</script>
+</body>
+</html>
