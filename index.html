@@ -3,264 +3,702 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CIMA Training · Gimnasio</title>
-<meta name="claude:search" content="Página web sobria y profesional de un gimnasio, en negro y blanco con acento morado: portada con el logo, disciplinas de pesas, box, funcional y cardio, tabla de planes y precios de membresía, proceso de inscripción y acceso con número de socio, suplementos, horarios y contacto. Sitio de una sola página tipo landing page de gym premium.">
-<meta name="description" content="CIMA Training: pesas, box y entrenamiento funcional. Planes desde una visita hasta anualidad.">
+<title>CIMA Training · Demo</title>
+<meta name="claude:search" content="Versión de demostración con datos de ejemplo de un sistema de punto de venta y administración para un gimnasio: socios, membresías con fecha de vencimiento, control de acceso, venta de productos con inventario y reportes de ingresos. Se registran socios, se cobran mensualidades, se pasa lista de entradas y se revisa el corte de caja. Diseño corporativo en blanco y negro con barra lateral oscura, parecido a un software de gestión de gym o caja registradora.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sobrio, seguro, premium; un club de entrenamiento serio, no un anuncio.
-   IDEA: la señalética de un gym de alto nivel: placas negras, tipografía condensada, una sola luz morada.
-   PICTURE: el logo de CIMA enmarcado como fotografía en la portada.
-   COLOUR and TYPE: negro, blanco roto y morado sólido de acento; Archivo condensada + Inter.
-   LAYOUT: portada dividida, bandas negras y una banda clara para precios, líneas finas, mucho aire. */
-:root{color-scheme:dark;--bk:#0b0a0d;--bk2:#141217;--ln:#ffffff1a;--wh:#f5f3f7;--mut:#a29fa8;--pur:#7c3aed;--pur2:#a77bff;--ink:#16141a}
+/* VOICE: software administrativo corporativo: formal, tranquilo, sin adornos.
+   IDEA: un sistema de gestión empresarial: hoja blanca, tipografía limpia, barra lateral negra.
+   PICTURE: la credencial de acceso y el ticket de caja son las piezas protagonistas.
+   COLOUR and TYPE: blanco y negro; verde, ámbar y rojo solo para estados. Inter.
+   LAYOUT: barra lateral negra fija; contenido en tarjetas blancas con bordes finos. */
+:root{color-scheme:light;--bg:#f5f5f6;--pan:#ffffff;--pan2:#f4f4f5;--line:#e4e4e7;--ink:#111113;--mut:#6b6b74;--pur:#111113;--pur2:#111113;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--r:8px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bk);color:var(--wh);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Archivo,'Arial Narrow',system-ui,sans-serif;font-stretch:72%;font-weight:800;margin:0;line-height:1;text-wrap:balance;text-transform:uppercase}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
-.band{padding:clamp(72px,10vw,128px) 0}
-.lab{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--pur2);margin-bottom:18px}
-.lab::before{content:"";width:28px;height:2px;background:var(--pur)}
-.h2{font-size:clamp(40px,5.6vw,68px);margin-bottom:18px}
-.lead{color:var(--mut);max-width:58ch;margin:0;font-size:17px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid #ffffff40;background:transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.btn:hover{border-color:#fff}
-.btn.pri{background:var(--pur);border-color:var(--pur);color:#fff}
-.btn.pri:hover{background:#6a2bd6}
-.btn svg{width:18px;height:18px}
-:focus-visible{outline:2px solid var(--pur2);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:inherit;font-weight:600;margin:0;line-height:1.25;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:#0f0f11;color:#e7e7ea;display:flex;flex-direction:column;padding:18px 12px;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;margin-bottom:8px;border-bottom:1px solid #ffffff17}
+.brand img{width:38px;height:38px;object-fit:cover;border-radius:6px}
+.brand b{display:block;font-weight:600;font-size:15px;color:#fff;line-height:1.2}
+.brand span{font-size:12px;color:#8b8b94}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:9px 12px;border-radius:6px;color:#a1a1aa;font-weight:500;cursor:pointer;text-align:left;min-height:40px}
+.nav button svg{width:18px;height:18px;flex:none}
+.nav button:hover{background:#ffffff0f;color:#fff}
+.nav button.on{background:#ffffff;color:#0f0f11}
+.nav .lk{margin-left:auto;opacity:.5;width:13px!important;height:13px!important}
+.sfoot{margin-top:auto;font-size:12px;color:#8b8b94;display:grid;gap:8px;padding:12px 4px 0;border-top:1px solid #ffffff17}
+.sfoot .btn{background:transparent;border-color:#ffffff26;color:#e7e7ea}
+.sfoot .btn:hover{background:#ffffff12;border-color:#ffffff40}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--warn)}
+.dot.ok{background:#22c55e}
+.main{padding:28px clamp(16px,3vw,40px) 90px;max-width:1440px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.top h1{font-size:clamp(22px,2.4vw,26px)}
+.top p{margin:4px 0 0;color:var(--mut)}
+.mtop{display:none}
+@media(max-width:820px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;z-index:20;flex-direction:row;padding:6px}
+ .side .brand,.sfoot{display:none}
+ .nav{flex-direction:row;overflow-x:auto;width:100%;gap:2px}
+ .nav button{flex-direction:column;gap:3px;font-size:11px;padding:6px 10px;flex:1 0 auto;justify-content:center}
+ .nav .lk{display:none}
+ .mtop{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0f0f11;color:#fff}
+ .mtop img{height:32px;width:32px;object-fit:cover;border-radius:6px}
+ .mtop b{font-weight:600;font-size:15px}
+ .mtop span{font-size:12px;color:#a1a1aa;margin-left:auto}
+ .main{padding-bottom:110px}
+}
+</style>
+<div class="app">
+<aside class="side">
+ <div class="brand"><img src="logo-sq.jpg" alt=""><div><b>CIMA Training</b><span>Sistema de gestión</span></div></div>
+ <nav class="nav" id="nav"></nav>
+ <div class="sfoot"><div id="sync"><span class="dot"></span>Conectando…</div><button class="btn ghost sm" data-act="lock" id="lockBtn">Modo administrador</button></div>
+</aside>
+<div>
+<div class="mtop"><img src="logo-sq.jpg" alt="CIMA Training"><b>CIMA Training</b><span id="syncM">Conectando…</span></div>
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 16px;min-height:42px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s;color:var(--ink)}
+.btn:hover{border-color:#c9c9cf;background:#fafafa}a.btn{text-decoration:none}
+.btn.pri{background:#111113;border-color:#111113;color:#fff}
+.btn.pri:hover{background:#2a2a2e}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ok:hover{background:#166534}
+.btn.danger{background:#fff;border-color:#fecaca;color:var(--bad)}
+.btn.danger:hover{background:#fef2f2}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
+.btn.big{min-height:50px;font-size:15px;font-weight:600;width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid #111113;outline-offset:2px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h2{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.card h2 small{font-size:12px;color:var(--mut);font-weight:500;background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.kpi b{display:block;font-weight:600;font-variant-numeric:tabular-nums;font-size:clamp(22px,2.2vw,27px);line-height:1.2;margin-top:6px;letter-spacing:-.02em}
+.kpi span{color:var(--mut);font-size:13px;font-weight:500}
+.kpi i{font-style:normal;font-size:12px;color:var(--mut);display:block;margin-top:2px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.f{display:grid;gap:6px}
+.f label{font-size:13px;color:#3f3f46;font-weight:500}
+.in{width:100%;background:#fff;border:1px solid #d4d4d8;border-radius:6px;padding:9px 12px;min-height:42px;font-size:16px}
+.in:focus{border-color:#111113;outline:none;box-shadow:0 0 0 3px #11111314}
+.in.xl{font-size:19px;min-height:56px;padding:12px 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--pan2);border:1px solid var(--line);border-radius:7px;padding:3px}
+.chip{border:0;background:none;border-radius:5px;padding:6px 14px;min-height:34px;cursor:pointer;color:var(--mut);font-weight:500;font-size:13px}
+.chip:hover{color:var(--ink)}
+.chip.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0000001f,0 0 0 1px var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.act{color:#166534;background:#dcfce7}.pill.pronto{color:#92400e;background:#fef3c7}.pill.venc,.pill.canc{color:#991b1b;background:#fee2e2}.pill.sin{color:#52525b;background:#f4f4f5}
+.list{display:grid}
+.li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:#e4e4e7;color:#27272a;flex:none;font-size:13px}
+.li .tx{flex:1 1 150px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.li .tx b{display:block;line-height:1.3;font-weight:500}
+.li .tx small{color:var(--mut);font-size:13px}
+.empty{color:var(--mut);padding:16px 2px;font-size:14px}
+table.t{width:100%;border-collapse:collapse}
+.t th{text-align:left;font-size:12px;color:var(--mut);font-weight:500;padding:10px;border-bottom:1px solid var(--line);background:#fafafa}
+.t td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr.click{cursor:pointer}.t tr.click:hover td{background:#fafafa}
+.t .r{text-align:right}
+.t b{font-weight:500}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+.hero{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.hero img{display:none}
+.hero h1{font-size:clamp(22px,2.4vw,26px)}
+.hero p{margin:4px 0 0;color:var(--mut)}.hero p::first-letter{text-transform:uppercase}
+.li .ac{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;margin-left:auto}
+</style>
+<div class="demob"><b>DEMO</b><span>Datos de ejemplo. Lo que hagas se guarda solo en tu navegador. PIN de administrador: <b>1234</b></span><button class="btn sm" data-act="resetDemo">Reiniciar demo</button></div>
+<main class="main" id="view"><div class="empty">Cargando…</div></main>
+</div>
+</div>
 
 <style>
-.nav{position:sticky;top:0;z-index:30;background:#0b0a0df2;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
-.nav .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{height:38px;border-radius:3px}
-.brand b{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:22px;letter-spacing:.02em}
-.brand span{font-size:12px;color:var(--mut);display:block;line-height:1}
-.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
-.nav ul a{display:block;padding:10px 14px;text-decoration:none;color:#d8d5dc;font-weight:500;font-size:15px}
-.nav ul a:hover{color:#fff}
-.nav .btn{min-height:42px;padding:8px 20px;font-size:15px}
-.burger{display:none;margin-left:auto;background:none;border:1px solid var(--ln);border-radius:4px;width:46px;height:46px;color:#fff;cursor:pointer}
-.burger svg{width:22px;height:22px}
-@media(max-width:900px){.nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--bk);border-bottom:1px solid var(--ln);padding:8px 20px 18px}.nav ul.on{display:flex}.nav ul a{padding:14px 0;border-bottom:1px solid var(--ln)}.burger{display:grid;place-items:center}.nav .cta{display:none}}
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:1100px){.pos{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:3px;min-height:96px;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:#111113;box-shadow:0 2px 8px -4px #0000002e}
+.tile b{line-height:1.25;font-weight:500}
+.tile small{color:var(--mut);font-size:12px}
+.tile .pr{font-weight:600;font-variant-numeric:tabular-nums;font-size:16px;margin-top:4px}
+.tile.plan{background:#fafafa}
+.tile:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;border-color:var(--line)}
+.tick{position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 4px 18px -10px #00000026}
+.tick h2{font-size:16px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci b{font-weight:500}
+.ci small{display:block;color:var(--mut);font-size:12px}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:30px;height:30px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.qty button:hover{border-color:#a1a1aa}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.tot b{font-weight:600;font-variant-numeric:tabular-nums;font-size:26px;letter-spacing:-.02em}
+.drop{position:relative}
+.dd{position:absolute;left:0;right:0;top:100%;z-index:5;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:4px;max-height:260px;overflow:auto;box-shadow:0 12px 30px -12px #00000040}
+.dd button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.dd button:hover{background:#f4f4f5}
+.selcli{display:flex;align-items:center;gap:10px;background:#fafafa;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.acc{border-radius:var(--r);padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:1px solid var(--line);background:#fff;border-left:6px solid}
+.acc.act{border-left-color:#16a34a}
+.acc.pronto{border-left-color:#d97706}
+.acc.venc,.acc.sin{border-left-color:#dc2626}
+.acc .av{width:80px;height:80px;font-size:26px}
+.acc .st{font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.01em}
+.acc.act .st{color:var(--ok)}.acc.pronto .st{color:var(--warn)}.acc.venc .st,.acc.sin .st{color:var(--bad)}
+@media(max-width:560px){.acc{grid-template-columns:minmax(0,1fr);text-align:center}.acc .av{margin:auto}.acc .row{justify-content:center}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.bar .tr{height:8px;border-radius:2px;background:#f0f0f2;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:2px;background:#111113}
+.bar b{font-weight:500}
+.cols{display:flex;align-items:flex-end;gap:3px;height:190px;padding-top:10px;border-bottom:1px solid var(--line)}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.cols div i{display:block;width:100%;max-width:30px;border-radius:2px 2px 0 0;background:#3f3f46;min-height:2px}
+.cols div:hover i{background:#111113}
+.cols div span{position:absolute;bottom:100%;font-size:12px;color:#fff;white-space:nowrap;display:none;background:#111113;padding:2px 8px;border-radius:4px}
+.cols div:hover span{display:block}
+.xl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.modal{position:fixed;inset:0;z-index:50;background:#0f0f1166;display:none;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}
+.modal.on{display:flex}
+.mbox{background:#fff;border:1px solid var(--line);border-radius:10px;width:min(620px,100%);padding:24px;box-shadow:0 30px 80px -20px #0000004d}
+.mbox h2{font-size:18px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.x{background:none;border:0;font-size:24px;cursor:pointer;color:var(--mut);width:40px;height:40px;border-radius:6px}
+.x:hover{background:var(--pan2);color:var(--ink)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.ticket{background:#fafafa;border:1px solid var(--line);color:#18181b;border-radius:6px;padding:20px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.ticket hr{border:0;border-top:1px dashed #0004;margin:8px 0}
+.ticket .tr2{display:flex;justify-content:space-between;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#111113;color:#fff;padding:12px 18px;border-radius:6px;z-index:60;transition:transform .25s;max-width:90vw;box-shadow:0 12px 30px -10px #0006}
+.toast.on{transform:translateX(-50%)}
+.toast.err{background:#991b1b}
+@media(max-width:820px){.toast{bottom:92px}}
+.note{font-size:13px;color:var(--mut)}
+.sups{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sup{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.sup .tag{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;justify-self:start}
+.sup b{font-size:15px;line-height:1.3;font-weight:600}
+.sup small{color:var(--mut);font-size:13px}
+.sup .pr{font-weight:600;font-variant-numeric:tabular-nums;font-size:19px}
+.sup .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sup .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.demob{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px clamp(16px,3vw,40px);background:#fff;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}.demob>b{background:#111113;color:#fff;border-radius:4px;padding:2px 8px;font-size:12px}.demob span b{color:var(--ink)}.demob span{flex:1 1 260px}
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 14px;color:#92400e;font-size:14px}
 </style>
-<header class="nav"><div class="wrap">
- <a class="brand" href="#inicio"><img src="logo-sq.jpg" alt=""><div><b>CIMA TRAINING</b><span>Gimnasio</span></div></a>
- <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
- <ul id="menu"><li><a href="#disciplinas">Disciplinas</a></li><li><a href="#planes">Planes</a></li><li><a href="#membresia">Membresía</a></li><li><a href="#suplementos">Suplementos</a></li><li><a href="#contacto">Contacto</a></li></ul>
- <a class="btn pri cta" href="#planes">Inscríbete</a>
-</div></header>
-
-<style>
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
-.hero .wrap.sw{display:block;padding-top:0;padding-bottom:0}
-.hero h1{font-size:clamp(58px,8.4vw,116px);line-height:.92}
-.hero h1 em{font-style:normal;color:var(--pur2)}
-.hero p{font-size:clamp(17px,1.6vw,19px);color:#cfcbd5;max-width:46ch;margin:28px 0 36px}
-.hero .row{display:flex;flex-wrap:wrap;gap:12px}
-.ph{position:relative;aspect-ratio:968/600;border-radius:6px;overflow:hidden;background:#000 url(logo.jpg) center 30%/cover no-repeat;border:1px solid var(--ln)}
-.ph figcaption{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#d8d5dc}
-.ph figcaption b{color:#fff}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
-.stats div{padding:26px 24px;border-left:1px solid var(--ln)}
-.stats div:first-child{border-left:0;padding-left:0}
-.stats b{display:block;font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:30px;text-transform:uppercase;line-height:1.1}
-.stats span{color:var(--mut);font-size:14px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ph{aspect-ratio:968/600}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0;padding-left:0;border-top:1px solid var(--ln)}.stats div:nth-child(-n+2){border-top:0}}
-</style>
-<section class="hero" id="inicio">
- <div class="wrap">
-  <div>
-   <div class="lab">Pesas · Box · Funcional · Cardio</div>
-   <h1>Fuerza, técnica <em>y disciplina.</em></h1>
-   <p>Un gimnasio completo para entrenar en serio: equipo de fuerza, área de box y entrenamiento funcional, con un control de membresía claro desde el primer día.</p>
-   <div class="row"><a class="btn pri" href="#planes">Ver planes</a><a class="btn" id="heroWa" href="#contacto">Contáctanos</a></div>
-  </div>
-  <figure class="ph" style="margin:0" role="img" aria-label="Logotipo de CIMA Training"></figure>
- </div>
- <div class="wrap sw"><div class="stats" id="stats"></div></div>
-</section>
-
-<style>
-.dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);margin-top:56px}
-.dl article{padding:34px 28px 10px 0;border-right:1px solid var(--ln);margin-right:28px}
-.dl article:last-child{border-right:0;margin-right:0}
-.dl svg{width:36px;height:36px;color:var(--pur2);margin-bottom:26px}
-.dl h3{font-size:28px;margin-bottom:12px}
-.dl p{margin:0;color:var(--mut);font-size:15px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
-@media(max-width:900px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}.dl article{border-right:0;margin-right:0;padding-right:20px;border-bottom:1px solid var(--ln);padding-bottom:28px}.head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.dl{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="disciplinas"><div class="wrap">
- <div class="head"><div><div class="lab">Disciplinas</div><h2 class="h2">Un gimnasio, cuatro formas de entrenar</h2></div><p class="lead">Tu membresía incluye todas las áreas. Combina fuerza, técnica y acondicionamiento según tus objetivos.</p></div>
- <div class="dl">
-  <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><h3>Pesas</h3><p>Mancuernas, barras, racks y máquinas para trabajar cada grupo muscular con seguridad.</p></article>
-  <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 4h7a5 5 0 0 1 5 5v3a4 4 0 0 1-4 4H8a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2z"/><path d="M5 11h5M8 16v4h7v-4"/></svg><h3>Box</h3><p>Costales y área de técnica para mejorar coordinación, resistencia y golpeo.</p></article>
-  <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 7a3 3 0 1 1 6 0"/><path d="M7.5 9h9l1.5 8a3 3 0 0 1-3 3.5H9A3 3 0 0 1 6 17z"/></svg><h3>Funcional</h3><p>Kettlebells, cuerdas y circuitos de alta intensidad para acondicionamiento total.</p></article>
-  <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2.5-6 4 11 3-8 1.5 3H22"/></svg><h3>Cardio</h3><p>Caminadoras, bicicletas y escaladoras para calentar o completar tu sesión.</p></article>
- </div>
-</div></section>
-
-<style>
-.light{background:var(--wh);color:var(--ink)}
-.light .lab{color:var(--pur)}
-.light .lead{color:#5d5966}
-.ptab{margin-top:56px;border-top:2px solid var(--ink)}
-.pr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,.8fr) auto;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid #16141a22}
-.pr h3{font-size:30px}
-.pr .d{color:#5d5966;font-size:14px;display:block;margin-top:6px;font-family:Inter,sans-serif}
-.pr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:#3d3945;font-size:15px}
-.pr li::before{content:"—";color:var(--pur);margin-right:8px}
-.pr .p{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:40px;white-space:nowrap;text-align:right}
-.pr .p small{font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:#5d5966}
-.pr .btn{border-color:#16141a40;color:var(--ink);min-height:46px;padding:10px 22px}
-.pr .btn:hover{border-color:var(--ink)}
-.pr.star{background:#ffffff;margin:0 -24px;padding:30px 24px;border:1px solid #16141a1a;border-left:4px solid var(--pur);border-radius:4px}
-.pr.star .btn{background:var(--pur);border-color:var(--pur);color:#fff}
-.tag{display:inline-block;margin-left:10px;vertical-align:middle;font-family:Inter,sans-serif;font-size:12px;font-weight:600;text-transform:none;color:var(--pur);border:1px solid var(--pur);border-radius:3px;padding:2px 8px}
-.pnote{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:26px;color:#5d5966;font-size:15px}
-.pnote b{color:var(--ink)}
-@media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr) auto}.pr ul{grid-column:1/-1;order:3}.pr .btn{grid-column:1/-1;order:4}.pr.star{margin:0 -14px;padding:24px 14px}}
-</style>
-<section class="band light" id="planes"><div class="wrap">
- <div class="head"><div><div class="lab">Planes y precios</div><h2 class="h2">Elige cómo quieres entrenar</h2></div><p class="lead">Sin contratos. Pagas en recepción en efectivo, tarjeta o transferencia y recibes tu ticket con la fecha exacta de vigencia.</p></div>
- <div class="ptab" id="plans"></div>
- <div class="pnote" id="pnote"></div>
-</div></section>
-
-<style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--ln)}
-.steps div{position:relative;padding:44px 28px 0 0}
-.steps div::before{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:var(--bk);border:2px solid var(--pur)}
-.steps div:first-child::before{background:var(--pur)}
-.steps h3{font-size:26px;margin-bottom:10px}
-.steps p{margin:0;color:var(--mut);font-size:15px}
-.panel{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--ln);border-radius:6px;overflow:hidden}
-.panel>div{padding:clamp(28px,4vw,48px)}
-.panel>div+div{border-left:1px solid var(--ln);background:var(--bk2)}
-.panel h3{font-size:34px;margin-bottom:14px}
-.panel p{margin:0;color:var(--mut)}
-.chk{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.chk li{display:flex;gap:14px;align-items:flex-start}
-.chk svg{width:20px;height:20px;color:var(--pur2);flex:none;margin-top:3px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}.steps::before{display:none}.panel{grid-template-columns:minmax(0,1fr)}.panel>div+div{border-left:0;border-top:1px solid var(--ln)}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="membresia"><div class="wrap">
- <div class="head"><div><div class="lab">Membresía</div><h2 class="h2">Inscribirte toma cinco minutos</h2></div><p class="lead">Cada socio queda registrado en nuestro sistema. Así siempre sabes cuándo vence tu plan y nosotros te avisamos a tiempo.</p></div>
- <div class="steps">
-  <div><h3>Registro</h3><p>Te damos de alta en recepción y recibes tu número de socio.</p></div>
-  <div><h3>Pago</h3><p>Eliges tu plan y recibes tu ticket con la vigencia exacta.</p></div>
-  <div><h3>Acceso</h3><p>En la entrada solo das tu número de socio y pasas.</p></div>
-  <div><h3>Renovación</h3><p>Antes de que venza, te enviamos un recordatorio por WhatsApp.</p></div>
- </div>
- <div class="panel">
-  <div><h3>Lo que te damos como socio</h3><p>Un servicio ordenado, transparente y sin sorpresas.</p></div>
-  <div><ul class="chk">
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Ticket de cada pago, también por WhatsApp</li>
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Tu vigencia calculada al día, sin perder días pagados</li>
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Recordatorio antes de tu fecha de vencimiento</li>
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Historial de tus pagos y visitas en tu ficha</li>
-  </ul></div>
- </div>
-</div></section>
-
-<style>
-.sup{border-top:1px solid var(--ln)}
-.sup .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
-.cats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--ln)}
-.cats div{padding:20px 0;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:12px;font-weight:500}
-.cats div:nth-child(odd){padding-right:24px;border-right:1px solid var(--ln)}
-.cats div:nth-child(even){padding-left:24px}
-.cats span{color:var(--mut);font-size:14px;font-weight:400}
-@media(max-width:860px){.sup .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.cats{grid-template-columns:minmax(0,1fr)}.cats div:nth-child(n){padding:18px 0;border-right:0}}
-</style>
-<section class="band sup" id="suplementos"><div class="wrap">
- <div><div class="lab">Suplementos</div><h2 class="h2">Nutrición deportiva en recepción</h2><p class="lead" style="margin-bottom:32px">Complementa tu entrenamiento sin salir del gym. Llévate el envase completo o pide tu servicio al terminar tu rutina.</p><a class="btn" href="#contacto">Consultar disponibilidad</a></div>
- <div class="cats">
-  <div>Proteínas<span>Envase o scoop</span></div><div>Creatinas<span>Envase</span></div>
-  <div>Pre-entrenos<span>Envase o scoop</span></div><div>Aminoácidos<span>Envase</span></div>
-  <div>Barras proteicas<span>Pieza</span></div><div>Bebidas<span>Pieza</span></div>
- </div>
-</div></section>
-
-<style>
-.ct{background:var(--bk2);border-top:1px solid var(--ln)}
-.ct .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ln)}
-.ct .col{padding:32px 32px 0 0}
-.ct .col+.col{padding-left:32px;border-left:1px solid var(--ln)}
-.ct h3{font-size:24px;margin-bottom:18px}
-.hr{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px}
-.hr span{font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;font-weight:600}
-.hr b{font-weight:500;color:#d8d5dc}
-.ci{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ln);text-decoration:none}
-.ci svg{width:20px;height:20px;color:var(--pur2);flex:none;margin-top:3px}
-.ci small{display:block;color:var(--mut)}
-a.ci:hover b{color:var(--pur2)}
-.ct .cta{display:grid;gap:14px;align-content:start}
-.ct .cta p{margin:0 0 8px;color:var(--mut)}
-@media(max-width:900px){.ct .grid{grid-template-columns:minmax(0,1fr)}.ct .col,.ct .col+.col{padding:32px 0;border-left:0}.ct .col+.col{border-top:1px solid var(--ln)}}
-footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--ln)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
-</style>
-<section class="band ct" id="contacto"><div class="wrap">
- <div class="head"><div><div class="lab">Visítanos</div><h2 class="h2">Horarios y contacto</h2></div><p class="lead">Ven a conocer las instalaciones o escríbenos para resolver cualquier duda antes de inscribirte.</p></div>
- <div class="grid">
-  <div class="col"><h3>Horario</h3><div id="hours"></div></div>
-  <div class="col"><h3>Contacto</h3><div id="contact"></div></div>
-  <div class="col cta"><h3>Empieza hoy</h3><p>Tu primera visita es la mejor forma de conocernos.</p><a class="btn pri" id="ctaWa" href="#planes">Quiero inscribirme</a><a class="btn" href="#planes">Ver planes</a></div>
- </div>
-</div></section>
-<footer><div class="wrap"><span>© <span id="yr"></span> CIMA Training</span><span>Pesas · Box · Funcional · Cardio</span></div></footer>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
 
 <script>
 {
-/* ======= DATOS DEL GIMNASIO: edita aquí ======= */
-const GYM={
- whatsapp:'',          // 10 dígitos, ej. '6681234567'
- instagram:'',         // ej. 'cimatraining'
- direccion:'',         // ej. 'Blvd. Ejemplo 123, Los Mochis, Sin.'
- mapa:'',              // link de Google Maps (https://...)
- planes:[
-  {n:'Visita',d:'Acceso por 1 día',p:60,u:'',f:['Todas las áreas','Ideal para conocernos']},
-  {n:'Semana',d:'7 días',p:200,u:'',f:['Todas las áreas','Si estás de paso']},
-  {n:'Mensualidad',d:'1 mes',p:500,u:'/mes',f:['Acceso ilimitado','Todas las disciplinas','Recordatorio de vencimiento'],star:1},
-  {n:'Trimestre',d:'3 meses',p:1350,u:'',f:['Acceso ilimitado','Ahorro frente a 3 mensualidades']},
-  {n:'Anual',d:'12 meses',p:4800,u:'',f:['Acceso ilimitado','El menor costo por mes']}],
- horario:[['Lunes a viernes','6:00 – 22:00'],['Sábado','7:00 – 15:00'],['Domingo','Cerrado']]
-};
-/* =============================================== */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'$'+Number(n).toLocaleString('es-MX');
-const wa=t=>{let d=String(GYM.whatsapp).replace(/\D/g,'');if(!d)return '';if(d.length===10)d='52'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(t)};
-const link=(t,fb)=>{const l=wa(t);return l?`href="${esc(l)}" target="_blank" rel="noopener"`:`href="${fb}"`};
-$('#stats').innerHTML=[['4 áreas','Pesas, box, funcional y cardio'],['Desde '+money(GYM.planes[0].p),'Visita de un día'],[money(GYM.planes.find(p=>p.star).p)+'/mes','Mensualidad'],['Sin contratos','Paga y entrena']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-$('#plans').innerHTML=GYM.planes.map(p=>`<div class="pr ${p.star?'star':''}"><div><h3>${esc(p.n)}${p.star?'<span class="tag">Recomendado</span>':''}</h3><span class="d">${esc(p.d)}</span></div><ul>${p.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="p">${money(p.p)}<small>${esc(p.u)}</small></div><a class="btn" ${link('Hola, me interesa el plan '+p.n+' de CIMA Training.','#contacto')}>Elegir</a></div>`).join('');
-$('#pnote').innerHTML=`<span><b>Sin inscripción:</b> solo pagas tu plan</span><span>Efectivo, tarjeta o transferencia</span><span>Precios en pesos mexicanos</span>`;
-$('#hours').innerHTML=GYM.horario.map(([d,h])=>`<div class="hr"><b>${esc(d)}</b><span>${esc(h)}</span></div>`).join('');
-const I={wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
-const nice=d=>{d=String(d).replace(/\D/g,'').slice(-10);return d.length===10?d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6):d};
-const w=wa('Hola, quiero información para inscribirme en CIMA Training.');
-const rows=[];
-rows.push(w?`<a class="ci" href="${esc(w)}" target="_blank" rel="noopener">${I.wa}<span><b>WhatsApp</b><small>${esc(nice(GYM.whatsapp))}</small></span></a>`:`<div class="ci">${I.wa}<span><b>WhatsApp</b><small>Pregunta en recepción</small></span></div>`);
-if(GYM.instagram)rows.push(`<a class="ci" href="https://instagram.com/${encodeURIComponent(GYM.instagram)}" target="_blank" rel="noopener">${I.ig}<span><b>Instagram</b><small>@${esc(GYM.instagram)}</small></span></a>`);
-rows.push(/^https:\/\//.test(GYM.mapa)?`<a class="ci" href="${esc(GYM.mapa)}" target="_blank" rel="noopener">${I.pin}<span><b>Ubicación</b><small>${esc(GYM.direccion||'Abrir en Google Maps')}</small></span></a>`:`<div class="ci">${I.pin}<span><b>Ubicación</b><small>${esc(GYM.direccion||'Visítanos en recepción')}</small></span></div>`);
-$('#contact').innerHTML=rows.join('');
-if(w)for(const id of ['heroWa','ctaWa']){const a=$('#'+id);a.href=w;a.target='_blank';a.rel='noopener'}
-$('#yr').textContent=new Date().getFullYear();
-const b=$('#burger'),m=$('#menu');b.addEventListener('click',()=>{const on=m.classList.toggle('on');b.setAttribute('aria-expanded',on)});m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.classList.remove('on');b.setAttribute('aria-expanded','false')}});
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date());
+const nowH=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ds(d)};
+const addMonths=(s,n)=>{const d=parse(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return ds(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fdate=s=>s?parse(s).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}):'—';
+const fshort=s=>s?parse(s).toLocaleDateString('es-MX',{day:'numeric',month:'short'}):'—';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+
+const COLS=['clientes','ventas','asistencias','productos','planes','config'];
+const S={clientes:[],ventas:[],asistencias:[],productos:[],planes:[],config:{id:'main',pin:'1234',nombre:'CIMA Training',msg:'Hola {nombre}, te saludamos de CIMA Training. Tu membresía vence el {fecha}. ¡Te esperamos para renovar!'}};
+let db=null,mode='wait',loaded=new Set(),tab=(location.hash||'#inicio').slice(1),admin=false;
+let supCat='todas',supQ='',insOk=false;
+const SUPCATS=['Proteína','Creatina','Pre-entreno','Aminoácidos','Quemadores','Ganadores de peso','Vitaminas','Barras y snacks','Bebidas','Accesorios'];
+let q='',filtro='todos',accQ='',accSel=null,posQ='',posCliQ='',cart=[],cartCli=null,descuento='',recibido='',metodo='efectivo',per='hoy',cDesde='',cHasta='',invQ='';
+
+const LK='cima-gym-demo-v2';
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LK)||'null');if(d){for(const k of COLS)if(k!=='config'&&Array.isArray(d[k]))S[k]=d[k];if(d.config)S.config={...S.config,...d.config}}}catch(e){}}
+function saveLocal(){try{const o={};for(const k of COLS)o[k]=S[k];localStorage.setItem(LK,JSON.stringify(o))}catch(e){}}
+
+function put(col,obj,silent){
+ if(col==='config')S.config=obj;else{const a=S[col],i=a.findIndex(x=>x.id===obj.id);if(i>=0)a[i]=obj;else a.push(obj)}
+ if(db&&mode==='cloud')db.collection(col).doc(obj.id).set(JSON.parse(JSON.stringify(obj))).catch(e=>toast('No se pudo guardar: '+(e&&e.message||e),1));else saveLocal();
+ if(!silent)render();
+}
+function del(col,id){S[col]=S[col].filter(x=>x.id!==id);if(db&&mode==='cloud')db.collection(col).doc(id).delete().catch(e=>toast('No se pudo borrar',1));else saveLocal();render()}
+const find=(col,id)=>S[col].find(x=>x.id===id);
+const pName=p=>p.sup?[p.marca,p.nombre].filter(Boolean).join(' ')+(p.sabor?' · '+p.sabor:''):p.nombre;
+const scoopsDisp=p=>(+p.scoopsRest||0)+(+p.stock||0)*(+p.porciones||0);
+function cadu(p){if(!p.caducidad)return null;const d=diff(today(),p.caducidad);return d<0?{k:'venc',t:'Caducado'}:d<=60?{k:'pronto',t:'Caduca en '+d+' d'}:null}
+const ventasOk=()=>S.ventas.filter(v=>!v.cancelada);
+
+function estado(c){
+ if(!c||!c.vence)return{k:'sin',t:'Sin membresía',d:null};
+ const d=diff(today(),c.vence);
+ if(d<0)return{k:'venc',t:'Vencido hace '+(-d)+(d===-1?' día':' días'),d};
+ if(d<=5)return{k:'pronto',t:d===0?'Vence hoy':'Vence en '+d+(d===1?' día':' días'),d};
+ return{k:'act',t:'Activo',d};
+}
+const esTiempo=p=>(+p.meses>0)||(+p.dias>0);
+const planDur=p=>+p.meses>0?p.meses+(+p.meses===1?' mes':' meses'):+p.dias>0?p.dias+(+p.dias===1?' día':' días'):'Cargo único';
+function calcVig(c,p){const t=today();const base=c&&c.vence&&c.vence>=t?addDays(c.vence,1):t;const hasta=+p.meses>0?addDays(addMonths(base,+p.meses),-1):addDays(base,(+p.dias||1)-1);return{desde:base,hasta}}
+function waLink(c,txt){let d=String(c.telefono||'').replace(/\D/g,'');if(!d)return '';if(d.length===10)d='52'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(txt)}
+function waMsg(c){return String(S.config.msg||'').replace(/\{nombre\}/g,(c.nombre||'').split(' ')[0]).replace(/\{fecha\}/g,fdate(c.vence))}
+
+/* ---------- navegación ---------- */
+const IC={
+inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+acceso:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+socios:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"/>',
+cobrar:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+inventario:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
+suplementos:'<path d="M8 3h8v3l1 2v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8l1-2zM7 8h10M10 13h4M12 11v4"/>',
+finanzas:'<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',
+ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
+const TABS=[['inicio','Inicio'],['acceso','Acceso'],['socios','Socios'],['cobrar','Cobrar'],['suplementos','Suplementos'],['inventario','Inventario'],['finanzas','Finanzas',1],['ajustes','Ajustes',1]];
+function drawNav(){$('#nav').innerHTML=TABS.map(([k,l,a])=>`<button data-act="tab" data-t="${k}" class="${tab===k?'on':''}">${svg(k)}${l}${a&&!admin?'<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+IC.lock+'</svg>':''}</button>`).join('');
+ $('#lockBtn').textContent=admin?'Salir de administrador':'Modo administrador'}
+
+function setSync(){const ok=mode==='cloud';const t=mode==='wait'?'Cargando demo…':'Modo demo';$('#sync').innerHTML='<span class="dot '+(ok?'ok':'')+'"></span>'+t;$('#syncM').textContent=t}
+
+/* ---------- vistas ---------- */
+function rowSocio(c,extra=''){const e=estado(c);return `<div class="li"><div class="av">${esc(ini(c.nombre))}</div><div class="tx"><b>${esc(c.nombre)}</b><small>#${esc(c.numero)} · ${esc(c.planNombre||'Sin plan')} · vence ${fshort(c.vence)}</small></div><div class="ac"><span class="pill ${e.k}">${esc(e.t)}</span>${extra}</div></div>`}
+function waBtn(c){const l=waLink(c,waMsg(c));return l?`<a class="btn sm ghost" href="${esc(l)}" target="_blank" rel="noopener" title="Enviar recordatorio por WhatsApp">WhatsApp</a>`:''}
+
+const V={};
+V.inicio=()=>{
+ const t=today(),mes=t.slice(0,7),vs=ventasOk();
+ const vH=vs.filter(v=>v.fecha===t),vM=vs.filter(v=>String(v.fecha).startsWith(mes));
+ const act=S.clientes.filter(c=>c.vence&&c.vence>=t);
+ const pronto=S.clientes.filter(c=>{const e=estado(c);return e.d!==null&&e.d>=0&&e.d<=7}).sort((a,b)=>a.vence<b.vence?-1:1);
+ const venc=S.clientes.filter(c=>c.vence&&c.vence<t&&diff(c.vence,t)<=30).sort((a,b)=>a.vence>b.vence?-1:1);
+ const asH=S.asistencias.filter(a=>a.fecha===t).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ const cum=S.clientes.filter(c=>c.nacimiento&&String(c.nacimiento).slice(5)===t.slice(5));
+ const sum=a=>a.reduce((s,v)=>s+(+v.total||0),0);
+ return `<div class="hero"><div><h1>${esc(S.config.nombre||'CIMA Training')}</h1><p>${new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</p></div></div>
+ <div class="kpis">
+  <div class="kpi"><span>Socios activos</span><b class="num">${act.length}</b><i>de ${S.clientes.length} registrados</i></div>
+  <div class="kpi"><span>Entradas hoy</span><b class="num">${asH.length}</b><i>registradas en Acceso</i></div>
+  <div class="kpi"><span>Vencen esta semana</span><b class="num">${pronto.length}</b><i>próximos 7 días</i></div>
+  <div class="kpi"><span>Vencidos</span><b class="num">${venc.length}</b><i>últimos 30 días</i></div>
+ </div>
+ <div class="card" style="margin-bottom:14px"><div class="row"><input class="in xl" id="homeAcc" placeholder="Registrar entrada: número de socio o nombre" style="flex:1 1 300px" value=""><button class="btn pri big" style="width:auto;flex:none" data-act="homeAcc">Buscar</button></div></div>
+ <div class="g3">
+  <div class="card"><h2>Vencen en los próximos 7 días <small>${pronto.length}</small></h2><div class="list">${pronto.map(c=>rowSocio(c,waBtn(c)+`<button class="btn sm" data-act="renovar" data-id="${esc(c.id)}">Renovar</button>`)).join('')||'<div class="empty">Nadie vence esta semana.</div>'}</div></div>
+  <div class="card"><h2>Vencidos (últimos 30 días) <small>${venc.length}</small></h2><div class="list">${venc.slice(0,12).map(c=>rowSocio(c,waBtn(c)+`<button class="btn sm" data-act="renovar" data-id="${esc(c.id)}">Renovar</button>`)).join('')||'<div class="empty">Sin socios vencidos recientemente.</div>'}</div></div>
+  <div class="card"><h2>Entradas de hoy <small>${asH.length}</small></h2><div class="list">${asH.slice(0,15).map(a=>`<div class="li"><div class="av">${esc(ini(a.nombre))}</div><div class="tx"><b>${esc(a.nombre)}</b><small>${esc(a.hora)}</small></div></div>`).join('')||'<div class="empty">Aún no hay entradas registradas hoy.</div>'}</div></div>
+  ${cum.length?`<div class="card"><h2>Cumpleaños de hoy</h2><div class="list">${cum.map(c=>rowSocio(c)).join('')}</div></div>`:''}
+ </div>`;
+};
+
+function accResults(){
+ const s=norm(accQ.trim());if(!s)return '';
+ const r=buscaCli(accQ).slice(0,8);
+ return r.length?'<div class="card" style="margin-top:10px"><div class="list">'+r.map(c=>rowSocio(c,`<button class="btn sm pri" data-act="accSel" data-id="${esc(c.id)}">Elegir</button>`)).join('')+'</div></div>':'<div class="empty">No se encontró ningún socio con “'+esc(accQ)+'”.</div>';
+}
+function accCard(){
+ const c=accSel&&find('clientes',accSel);if(!c)return '';
+ const e=estado(c),t=today();
+ const ya=S.asistencias.some(a=>a.clienteId===c.id&&a.fecha===t);
+ const ok=e.k==='act'||e.k==='pronto';
+ const n30=S.asistencias.filter(a=>a.clienteId===c.id&&a.fecha>=addDays(t,-30)).length;
+ return `<div class="acc ${e.k}" style="margin-top:14px"><div class="av">${esc(ini(c.nombre))}</div><div>
+ <div class="st">${ok?'ACCESO PERMITIDO':'ACCESO DENEGADO'}</div>
+ <h2 style="font-size:24px;margin:6px 0 2px">${esc(c.nombre)}</h2>
+ <div class="note" style="font-size:15px">Socio #${esc(c.numero)} · ${esc(c.planNombre||'Sin plan')} · ${e.k==='sin'?'sin membresía':'vence '+fdate(c.vence)} · <span class="pill ${e.k}">${esc(e.t)}</span></div>
+ <div class="note" style="margin-top:4px">${n30} visitas en los últimos 30 días${ya?' · <b style="color:var(--warn)">ya registró entrada hoy</b>':''}${c.notas?' · Nota: '+esc(c.notas):''}</div>
+ <div class="row" style="margin-top:14px">${ok?`<button class="btn ok" data-act="entrada" data-id="${esc(c.id)}">Registrar entrada</button>`:`<button class="btn pri" data-act="renovar" data-id="${esc(c.id)}">Cobrar renovación</button><button class="btn ghost" data-act="entrada" data-id="${esc(c.id)}" data-force="1">Dejar pasar de todos modos</button>`}<button class="btn ghost" data-act="verSocio" data-id="${esc(c.id)}">Ver ficha</button></div>
+ </div></div>`;
+}
+V.acceso=()=>{
+ const t=today(),asH=S.asistencias.filter(a=>a.fecha===t).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ return `<div class="top"><div><h1>Control de acceso</h1><p>Escribe el número de socio o el nombre y presiona Enter.</p></div></div>
+ <input class="in xl" id="acc" placeholder="Número de socio, nombre o teléfono" value="${esc(accQ)}" autocomplete="off">
+ <div id="accRes">${accSel?'':accResults()}</div><div id="accCard">${accCard()}</div>
+ <div class="card" style="margin-top:16px"><h2>Entradas de hoy <small>${asH.length}</small></h2><div class="scroll"><table class="t stack"><thead><tr><th>Hora</th><th>Socio</th><th>Estado</th><th></th></tr></thead><tbody>${asH.map(a=>{const c=find('clientes',a.clienteId);const e=estado(c);return `<tr><td class="num">${esc(a.hora)}</td><td>${esc(a.nombre)}</td><td>${a.forzado?'<span class="pill venc">Pasó sin membresía</span>':`<span class="pill ${e.k}">${esc(e.t)}</span>`}</td><td class="r"><button class="btn sm ghost" data-act="delAs" data-id="${esc(a.id)}">Quitar</button></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Sin entradas todavía.</td></tr>'}</tbody></table></div></div>`;
+};
+
+function socFiltered(){
+ const s=norm(q.trim());
+ return S.clientes.filter(c=>{const e=estado(c);if(filtro==='act'&&e.k!=='act'&&e.k!=='pronto')return false;if(filtro==='pronto'&&!(e.d!==null&&e.d>=0&&e.d<=7))return false;if(filtro==='venc'&&e.k!=='venc')return false;if(filtro==='sin'&&e.k!=='sin')return false;
+  return !s||norm(c.nombre).includes(s)||String(c.numero)===s||String(c.telefono||'').includes(s)||norm(c.email).includes(s)}).sort((a,b)=>(+b.numero||0)-(+a.numero||0));
+}
+function socTable(){const r=socFiltered();return `<div class="note" style="margin:0 0 6px">${r.length} socio${r.length===1?'':'s'}</div><div class="scroll"><table class="t stack"><thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Plan</th><th>Vence</th><th>Estado</th></tr></thead><tbody>${r.map(c=>{const e=estado(c);return `<tr class="click" data-act="verSocio" data-id="${esc(c.id)}"><td class="num">${esc(c.numero)}</td><td><b>${esc(c.nombre)}</b></td><td class="num">${esc(c.telefono||'—')}</td><td>${esc(c.planNombre||'—')}</td><td class="num">${fdate(c.vence)}</td><td><span class="pill ${e.k}">${esc(e.t)}</span></td></tr>`}).join('')||`<tr><td colspan="6" class="empty">${S.clientes.length?'Ningún socio coincide con la búsqueda.':'Todavía no hay socios. Registra el primero con “Nuevo socio”.'}</td></tr>`}</tbody></table></div>`}
+V.socios=()=>{
+ const F=[['todos','Todos'],['act','Activos'],['pronto','Por vencer'],['venc','Vencidos'],['sin','Sin membresía']];
+ return `<div class="top"><div><h1>Socios</h1><p>Expedientes, membresías y vencimientos.</p></div><button class="btn pri" data-act="nuevoSocio">+ Nuevo socio</button></div>
+ <div class="card"><div class="row" style="margin-bottom:12px"><input class="in" id="q" placeholder="Buscar por nombre, número, teléfono o correo" value="${esc(q)}" style="flex:1 1 260px"><div class="chips">${F.map(([k,l])=>`<button class="chip ${filtro===k?'on':''}" data-act="filtro" data-f="${k}">${l}</button>`).join('')}</div></div><div id="socList">${socTable()}</div></div>`;
+};
+
+function catProds(){const s=norm(posQ.trim());const r=S.productos.filter(p=>!s||norm(pName(p)).includes(s)||norm(p.categoria).includes(s)).sort((a,b)=>norm(pName(a))<norm(pName(b))?-1:1);
+ return r.map(p=>{const st=+p.stock||0;return `<button class="tile" data-act="addProd" data-id="${esc(p.id)}" ${st<=0?'disabled':''}><b>${esc(pName(p))}</b><small>${esc(p.categoria||'Producto')} · ${st<=0?'Agotado':st+' en stock'}</small><span class="pr num">${money(p.precio)}</span></button>`+(p.sup&&+p.precioScoop>0?`<button class="tile" data-act="addScoop" data-id="${esc(p.id)}" ${scoopsDisp(p)<=0?'disabled':''}><b>Scoop · ${esc(pName(p))}</b><small>${scoopsDisp(p)} scoops disponibles</small><span class="pr num">${money(p.precioScoop)}</span></button>`:'')}).join('')||`<div class="empty">${S.productos.length?'Sin resultados.':'No hay productos. Agrégalos en Inventario.'}</div>`}
+function buscaCli(q){const s=norm(String(q).trim());if(!s)return[];const dg=s.replace(/\D/g,'');return S.clientes.filter(c=>norm(c.nombre).includes(s)||String(c.numero)===s||(dg.length>=3&&String(c.telefono||'').replace(/\D/g,'').includes(dg))).sort((a,b)=>(String(a.numero)===s?-1:0)-(String(b.numero)===s?-1:0))}
+function cliDrop(){const s=norm(posCliQ.trim());if(!s)return '';const r=buscaCli(posCliQ).slice(0,7);return '<div class="dd">'+(r.map(c=>`<button data-act="pickCli" data-id="${esc(c.id)}"><b>${esc(c.nombre)}</b> <span class="note">#${esc(c.numero)} · ${esc(estado(c).t)}</span></button>`).join('')||'<div class="empty" style="padding:10px 12px">Ningún socio coincide.</div>')+'<button data-act="nuevoSocio" style="color:var(--pur2);font-weight:600">+ Registrar nuevo socio</button></div>'}
+function totals(){const sub=cart.reduce((s,i)=>s+i.precio*i.cant,0);const d=Math.min(sub,Math.max(0,num(descuento)));const total=Math.round((sub-d)*100)/100;const rec=num(recibido);return{sub,d,total,rec,cambio:metodo==='efectivo'&&rec>0?rec-total:0}}
+function ticketBox(){
+ const c=cartCli&&find('clientes',cartCli),T=totals();
+ const tp=cart.find(i=>i.tipo==='plan'&&i.tiempo);
+ let vig='';if(tp&&c){const p=find('planes',tp.refId);if(p){const v=calcVig(c,p);vig=`<div class="note" style="margin-top:6px">Nueva vigencia: <b style="color:var(--ink)">${fdate(v.desde)} → ${fdate(v.hasta)}</b></div>`}}
+ return `<h2>Ticket</h2>
+ <div class="f"><label>Socio</label>${c?`<div class="selcli"><div class="av" style="width:34px;height:34px;font-size:13px">${esc(ini(c.nombre))}</div><div style="flex:1"><b>${esc(c.nombre)}</b><div class="note">#${esc(c.numero)} · <span class="pill ${estado(c).k}">${esc(estado(c).t)}</span></div></div><button class="x" data-act="unpickCli" aria-label="Quitar socio">×</button></div>`:`<div class="drop"><input class="in" id="posCli" placeholder="Buscar socio por nombre, número o teléfono" value="${esc(posCliQ)}" autocomplete="off"><div id="posCliRes">${cliDrop()}</div></div>`}</div>
+ ${vig}
+ ${cart.some(i=>i.tipo==='plan'&&!i.tiempo)&&!cart.some(i=>i.tipo==='plan'&&i.tiempo)?'<div class="warnbox" style="margin-top:10px">Los cargos únicos no incluyen días de membresía. Agrega también un plan (Mensualidad, Semana…) para que quede renovado.</div>':''}
+ <div style="margin:12px 0">${cart.map((i,k)=>`<div class="ci"><div><b>${esc(i.nombre)}</b><small class="num">${money(i.precio)} c/u</small></div>${i.tipo==='plan'?'<span class="note">1</span>':`<div class="qty"><button data-act="qty" data-k="${k}" data-d="-1" aria-label="Menos">−</button><span class="num" style="min-width:24px;text-align:center">${i.cant}</span><button data-act="qty" data-k="${k}" data-d="1" aria-label="Más">+</button></div>`}<div class="num" style="text-align:right;min-width:80px">${money(i.precio*i.cant)}<br><button class="btn sm ghost" style="min-height:28px;padding:0 6px;font-size:12px" data-act="rmItem" data-k="${k}">Quitar</button></div></div>`).join('')||'<div class="empty">Toca una membresía o producto para agregarlo.</div>'}</div>
+ <div class="fg" style="grid-template-columns:1fr 1fr"><div class="f"><label>Descuento $</label><input class="in" id="desc" inputmode="decimal" value="${esc(descuento)}" placeholder="0"></div><div class="f"><label>Método</label><select class="in" id="met">${[['efectivo','Efectivo'],['tarjeta','Tarjeta'],['transferencia','Transferencia']].map(([k,l])=>`<option value="${k}" ${metodo===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+ ${metodo==='efectivo'?`<div class="f" style="margin-top:10px"><label>Recibido $</label><input class="in" id="rec" inputmode="decimal" value="${esc(recibido)}" placeholder="${T.total}"></div><div class="note" id="cambio" style="margin-top:4px">${T.rec>0?(T.cambio>=0?'Cambio: <b style="color:var(--ok)">'+money(T.cambio)+'</b>':'<b style="color:var(--bad)">Faltan '+money(-T.cambio)+'</b>'):''}</div>`:''}
+ <div id="totBox">${T.d?`<div class="tot note"><span>Subtotal</span><span class="num">${money(T.sub)}</span></div><div class="tot note"><span>Descuento</span><span class="num">−${money(T.d)}</span></div>`:''}<div class="tot"><span>Total</span><b class="num">${money(T.total)}</b></div></div>
+ <button class="btn pri big" style="margin-top:12px" data-act="cobrar" ${cart.length?'':'disabled'}>Cobrar ${money(T.total)}</button>
+ ${cart.length?'<button class="btn ghost sm" style="margin-top:8px;width:100%" data-act="vaciar">Vaciar ticket</button>':''}`;
+}
+V.cobrar=()=>{
+ const pl=S.planes.slice().sort((a,b)=>(+a.orden||0)-(+b.orden||0)||(+a.precio-+b.precio));
+ return `<div class="top"><div><h1>Cobrar</h1><p>Mensualidades, visitas y productos.</p></div></div>
+ <div class="pos"><div style="display:grid;gap:14px">
+  <div class="card"><h2>Membresías y cargos</h2><div class="tiles">${pl.map(p=>`<button class="tile plan" data-act="addPlan" data-id="${esc(p.id)}"><b>${esc(p.nombre)}</b><small>${esc(planDur(p))}</small><span class="pr num">${money(p.precio)}</span></button>`).join('')||`<div class="empty">No hay planes. <button class="btn sm pri" data-act="seed">Cargar planes sugeridos</button></div>`}</div></div>
+  <div class="card"><h2>Productos <small>${S.productos.length}</small></h2><input class="in" id="posQ" placeholder="Buscar producto" value="${esc(posQ)}" style="margin-bottom:12px"><div class="tiles" id="catP">${catProds()}</div></div>
+ </div><div class="tick" id="tick">${ticketBox()}</div></div>`;
+};
+
+function invTable(){const s=norm(invQ.trim());const r=S.productos.filter(p=>!s||norm(pName(p)).includes(s)||norm(p.categoria).includes(s)).sort((a,b)=>norm(pName(a))<norm(pName(b))?-1:1);
+ return `<div class="scroll"><table class="t stack"><thead><tr><th>Producto</th><th>Categoría</th><th class="r">Precio</th><th class="r">Costo</th><th class="r">Stock</th><th></th></tr></thead><tbody>${r.map(p=>{const st=+p.stock||0,lo=st<=(+p.minimo||0);return `<tr><td><b>${esc(pName(p))}</b>${p.sup?' <span class="pill sin">Suplemento</span>':''}</td><td>${esc(p.categoria||'—')}</td><td class="r num">${money(p.precio)}</td><td class="r num">${p.costo?money(p.costo):'—'}</td><td class="r num">${lo?`<span class="pill ${st<=0?'venc':'pronto'}">${st}</span>`:st}</td><td class="r"><div class="row" style="justify-content:flex-end"><button class="btn sm" data-act="entradaStock" data-id="${esc(p.id)}">+ Entrada</button><button class="btn sm ghost" data-act="editProd" data-id="${esc(p.id)}">Editar</button></div></td></tr>`}).join('')||`<tr><td colspan="6" class="empty">${S.productos.length?'Sin resultados.':'Sin productos. Agrega agua, suplementos, accesorios…'}</td></tr>`}</tbody></table></div>`}
+V.inventario=()=>{
+ const low=S.productos.filter(p=>(+p.stock||0)<=(+p.minimo||0));
+ const val=S.productos.reduce((s,p)=>s+(+p.stock||0)*(+p.costo||+p.precio||0),0);
+ return `<div class="top"><div><h1>Inventario</h1><p>Productos de venta en mostrador y su existencia.</p></div><button class="btn pri" data-act="editProd">+ Nuevo producto</button></div>
+ <div class="kpis"><div class="kpi"><span>Productos</span><b class="num">${S.productos.length}</b></div><div class="kpi"><span>Con poco stock</span><b class="num" style="color:${low.length?'var(--warn)':'inherit'}">${low.length}</b></div>${admin?`<div class="kpi"><span>Valor del inventario</span><b class="num">${money(val)}</b><i>a costo (o precio si no hay costo)</i></div>`:`<div class="kpi"><span>Piezas en stock</span><b class="num">${S.productos.reduce((a,p)=>a+(+p.stock||0),0)}</b><i>todos los productos</i></div>`}</div>
+ <div class="card"><input class="in" id="invQ" placeholder="Buscar producto" value="${esc(invQ)}" style="margin-bottom:12px"><div id="invList">${invTable()}</div></div>`;
+};
+
+function supGrid(){
+ const s=norm(supQ.trim());
+ const r=S.productos.filter(p=>p.sup&&(supCat==='todas'||p.categoria===supCat)&&(!s||norm(pName(p)).includes(s)||norm(p.categoria).includes(s))).sort((a,b)=>norm(p0(a))<norm(p0(b))?-1:1);
+ return r.map(p=>{const st=+p.stock||0,c=cadu(p),lo=st<=(+p.minimo||0);return `<div class="sup"><span class="tag">${esc(p.categoria||'Suplemento')}</span>
+ <b>${esc([p.marca,p.nombre].filter(Boolean).join(' '))}</b><small>${esc([p.sabor,p.presentacion,+p.porciones?p.porciones+' porciones':''].filter(Boolean).join(' · ')||'—')}</small>
+ <div class="meta"><span class="pr num">${money(p.precio)}</span><span class="pill ${st<=0?'venc':lo?'pronto':'act'}">${st<=0?'Agotado':st+' en stock'}</span>${c?`<span class="pill ${c.k}">${esc(c.t)}</span>`:''}</div>
+ ${+p.precioScoop>0?`<small>Scoop ${money(p.precioScoop)} · ${scoopsDisp(p)} disponibles${+p.scoopsRest?' ('+p.scoopsRest+' en envase abierto)':''}</small>`:''}
+ <div class="acts"><button class="btn sm pri" data-act="addProd" data-id="${esc(p.id)}" ${st<=0?'disabled':''}>+ Envase</button>${+p.precioScoop>0?`<button class="btn sm" data-act="addScoop" data-id="${esc(p.id)}" ${scoopsDisp(p)<=0?'disabled':''}>+ Scoop</button>`:''}<button class="btn sm ghost" data-act="editSup" data-id="${esc(p.id)}">Editar</button></div></div>`}).join('')||`<div class="empty">${S.productos.some(p=>p.sup)?'Nada coincide con la búsqueda.':'Aún no hay suplementos. Agrega tu primera proteína con “+ Nuevo suplemento”.'}</div>`}
+const p0=p=>[p.marca,p.nombre,p.sabor].join(' ');
+V.suplementos=()=>{
+ const L=S.productos.filter(p=>p.sup),mes=today().slice(0,7);
+ let vm=0,n=0;for(const v of ventasOk())if(String(v.fecha).startsWith(mes)){const sub=v.items.reduce((s,i)=>s+i.precio*i.cant,0)||1,f=(+v.total||0)/sub;for(const i of v.items)if(i.sup){vm+=i.precio*i.cant*f;n+=i.cant}}
+ const low=L.filter(p=>(+p.stock||0)<=(+p.minimo||0)),cad=L.filter(p=>cadu(p));
+ const cats=SUPCATS.filter(c=>L.some(p=>p.categoria===c)).concat([...new Set(L.map(p=>p.categoria).filter(c=>c&&!SUPCATS.includes(c)))]);
+ return `<div class="top"><div><h1>Suplementos</h1><p>Proteínas, creatinas, pre-entrenos y todo lo de nutrición deportiva.</p></div><button class="btn pri" data-act="editSup">+ Nuevo suplemento</button></div>
+ <div class="kpis"><div class="kpi"><span>Vendidos este mes</span><b class="num">${n}</b><i>piezas y scoops</i></div><div class="kpi"><span>En catálogo</span><b class="num">${L.length}</b><i>${L.reduce((s,p)=>s+(+p.stock||0),0)} envases en stock</i></div><div class="kpi"><span>Poco stock</span><b class="num" style="color:${low.length?'var(--warn)':'inherit'}">${low.length}</b></div><div class="kpi"><span>Caducan en 60 días</span><b class="num" style="color:${cad.length?'var(--bad)':'inherit'}">${cad.length}</b></div></div>
+ <div class="pos"><div class="card"><div class="row" style="margin-bottom:12px"><input class="in" id="supQ" placeholder="Buscar marca, producto o sabor" value="${esc(supQ)}" style="flex:1 1 240px"></div>
+ <div class="chips" style="margin-bottom:14px"><button class="chip ${supCat==='todas'?'on':''}" data-act="supCat" data-c="todas">Todas</button>${cats.map(c=>`<button class="chip ${supCat===c?'on':''}" data-act="supCat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="sups" id="supList">${supGrid()}</div></div>
+ <div class="tick" id="tick">${ticketBox()}</div></div>`;
+};
+function rango(){const t=today();switch(per){case'hoy':return[t,t];case'ayer':{const y=addDays(t,-1);return[y,y]}case'semana':{const dw=(parse(t).getDay()+6)%7;return[addDays(t,-dw),t]}case'mes':return[t.slice(0,8)+'01',t];case'mesant':{const d=parse(t);d.setDate(0);const e=ds(d);return[e.slice(0,8)+'01',e]}default:{let a=cDesde||t,b=cHasta||t;if(a>b)[a,b]=[b,a];return[a,b]}}}
+V.finanzas=()=>{
+ const [a,b]=rango();const all=S.ventas.filter(v=>v.fecha>=a&&v.fecha<=b).sort((x,y)=>(y.ts||0)-(x.ts||0));const vs=all.filter(v=>!v.cancelada);
+ const tot=vs.reduce((s,v)=>s+(+v.total||0),0);
+ let mem=0,pro=0,sup=0;const top={};const met={efectivo:0,tarjeta:0,transferencia:0};
+ for(const v of vs){met[v.metodo]=(met[v.metodo]||0)+(+v.total||0);const sub=v.items.reduce((s,i)=>s+i.precio*i.cant,0)||1;const f=(+v.total||0)/sub;for(const i of v.items){const m=i.precio*i.cant*f;if(i.tipo==='plan')mem+=m;else if(i.sup)sup+=m;else pro+=m;top[i.nombre]=(top[i.nombre]||0)+m}}
+ const mx=Math.max(1,...Object.values(met));
+ const days=[];let d=a;while(d<=b&&days.length<92){days.push(d);d=addDays(d,1)}
+ const byD=days.map(x=>vs.filter(v=>v.fecha===x).reduce((s,v)=>s+(+v.total||0),0));const mD=Math.max(1,...byD);
+ const tops=Object.entries(top).sort((x,y)=>y[1]-x[1]).slice(0,6);const mT=Math.max(1,...tops.map(x=>x[1]));
+ const P=[['hoy','Hoy'],['ayer','Ayer'],['semana','Esta semana'],['mes','Este mes'],['mesant','Mes pasado'],['custom','Personalizado']];
+ const nuevos=S.clientes.filter(c=>c.alta>=a&&c.alta<=b).length;
+ return `<div class="top"><div><h1>Finanzas</h1><p>${a===b?fdate(a):fdate(a)+' – '+fdate(b)}</p></div><button class="btn" data-act="csv">Copiar ventas (CSV)</button></div>
+ <div class="chips" style="margin-bottom:12px">${P.map(([k,l])=>`<button class="chip ${per===k?'on':''}" data-act="per" data-p="${k}">${l}</button>`).join('')}</div>
+ ${per==='custom'?`<div class="row" style="margin-bottom:14px"><div class="f"><label>Desde</label><input type="date" class="in" id="cD" value="${esc(cDesde||a)}"></div><div class="f"><label>Hasta</label><input type="date" class="in" id="cH" value="${esc(cHasta||b)}"></div></div>`:''}
+ <div class="kpis"><div class="kpi"><span>Total vendido</span><b class="num">${money(tot)}</b><i>${vs.length} ventas${all.length-vs.length?' · '+(all.length-vs.length)+' canceladas':''}</i></div><div class="kpi"><span>Membresías y cargos</span><b class="num">${money(mem)}</b></div><div class="kpi"><span>Suplementos</span><b class="num">${money(sup)}</b></div><div class="kpi"><span>Otros productos</span><b class="num">${money(pro)}</b></div><div class="kpi"><span>Ticket promedio</span><b class="num">${money(vs.length?tot/vs.length:0)}</b><i>${nuevos} socios nuevos</i></div></div>
+ <div class="g2" style="margin-bottom:14px">
+  <div class="card"><h2>Corte por método de pago</h2><div class="bars">${Object.entries(met).map(([k,v])=>`<div class="bar"><span style="text-transform:capitalize">${k}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><b class="num">${money(v)}</b></div>`).join('')}</div><p class="note" style="margin-bottom:0">Efectivo esperado en caja: <b style="color:var(--ink)">${money(met.efectivo)}</b></p></div>
+  <div class="card"><h2>Lo más vendido</h2><div class="bars">${tops.map(([n,v])=>`<div class="bar"><span title="${esc(n)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n)}</span><div class="tr"><i style="width:${v/mT*100}%"></i></div><b class="num">${money(v)}</b></div>`).join('')||'<div class="empty">Sin ventas en este periodo.</div>'}</div></div>
+ </div>
+ ${days.length>1?`<div class="card" style="margin-bottom:14px"><h2>Ventas por día</h2><div class="cols">${days.map((x,i)=>`<div><span>${fshort(x)}: ${money(byD[i])}</span><i style="height:${byD[i]/mD*100}%"></i></div>`).join('')}</div><div class="xl"><span>${fshort(a)}</span><span>Máximo ${money(mD===1&&!byD.some(Boolean)?0:mD)}</span><span>${fshort(b)}</span></div></div>`:''}
+ <div class="card"><h2>Ventas <small>${all.length}</small></h2><div class="scroll"><table class="t stack"><thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Concepto</th><th>Método</th><th class="r">Total</th><th></th></tr></thead><tbody>${all.slice(0,300).map(v=>`<tr><td class="num">${esc(v.folio)}</td><td class="num">${fshort(v.fecha)} ${esc(v.hora)}</td><td>${esc(v.clienteNombre)}</td><td>${esc(v.items.map(i=>i.nombre+(i.cant>1?' ×'+i.cant:'')).join(', '))}</td><td style="text-transform:capitalize">${esc(v.metodo)}</td><td class="r num">${v.cancelada?'<span class="pill canc">Cancelada</span> ':''}${money(v.total)}</td><td class="r"><div class="row" style="justify-content:flex-end"><button class="btn sm ghost" data-act="verTicket" data-id="${esc(v.id)}">Ticket</button>${v.cancelada?'':`<button class="btn sm danger" data-act="cancelar" data-id="${esc(v.id)}">Cancelar</button>`}</div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Sin ventas en este periodo.</td></tr>'}</tbody></table></div></div>`;
+};
+
+V.ajustes=()=>{
+ const pl=S.planes.slice().sort((a,b)=>(+a.orden||0)-(+b.orden||0)||(+a.precio-+b.precio));
+ return `<div class="top"><div><h1>Ajustes</h1><p>Planes, precios y datos del gimnasio.</p></div></div>
+ <div class="g2">
+ <div class="card"><h2>Planes y membresías <button class="btn sm pri" data-act="editPlan">+ Plan</button></h2>
+  <div class="scroll"><table class="t stack"><thead><tr><th>Plan</th><th>Duración</th><th class="r">Precio</th><th></th></tr></thead><tbody>${pl.map(p=>`<tr><td><b>${esc(p.nombre)}</b></td><td>${esc(planDur(p))}</td><td class="r num">${money(p.precio)}</td><td class="r"><button class="btn sm ghost" data-act="editPlan" data-id="${esc(p.id)}">Editar</button></td></tr>`).join('')||`<tr><td colspan="4" class="empty">Sin planes. <button class="btn sm" data-act="seed">Cargar sugeridos</button></td></tr>`}</tbody></table></div>
+  <p class="note">“Cargo único” sirve para cobros que no cambian el vencimiento, como reposición de credencial o una clase suelta.</p></div>
+ <div class="card"><h2>Gimnasio</h2><form id="cfgF" class="fg" style="grid-template-columns:1fr">
+  <div class="f"><label for="cfN">Nombre</label><input class="in" id="cfN" value="${esc(S.config.nombre)}"></div>
+  <div class="f"><label for="cfP">PIN de administrador</label><input class="in" id="cfP" inputmode="numeric" value="${esc(S.config.pin)}"></div>
+  <div class="f"><label for="cfM">Mensaje de recordatorio por WhatsApp</label><textarea class="in" id="cfM" rows="3">${esc(S.config.msg)}</textarea><span class="note">Usa {nombre} y {fecha} para personalizarlo.</span></div>
+  <button class="btn pri" type="submit">Guardar ajustes</button></form></div>
+ <div class="card"><h2>Respaldo</h2><p class="note" style="margin-top:0">${mode==='cloud'?'Los datos se guardan en la nube y los ve todo el personal con quien compartas esta página.':'Los datos se guardan solo en este navegador. Copia un respaldo de vez en cuando.'}</p><div class="row"><button class="btn" data-act="backup">Copiar respaldo (JSON)</button><span class="note">${S.clientes.length} socios · ${S.ventas.length} ventas · ${S.asistencias.length} entradas</span></div></div>
+ </div>`;
+};
+
+/* ---------- render ---------- */
+function render(){
+ if(!V[tab])tab='inicio';
+ if((tab==='finanzas'||tab==='ajustes')&&!admin){tab='inicio'}
+ drawNav();setSync();
+ if(mode==='wait'){$('#view').innerHTML='<div class="empty">Conectando con la base de datos…</div>';return}
+ const a=document.activeElement,id=a&&a.id&&$('#view').contains(a)?a.id:null;let s1,s2;try{s1=a.selectionStart;s2=a.selectionEnd}catch(e){}
+ $('#view').innerHTML=V[tab]();
+ if(id){const n=document.getElementById(id);if(n){n.focus();try{if(s1!=null)n.setSelectionRange(s1,s2)}catch(e){}}}
+}
+function go(t){if((t==='finanzas'||t==='ajustes')&&!admin){askPin(()=>{go(t)});return}tab=t;try{history.replaceState(null,'','#'+t)}catch(e){}render();window.scrollTo(0,0)}
+
+/* ---------- modales ---------- */
+function openM(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on');const f=$('#mbox').querySelector('input,select,textarea');if(f)setTimeout(()=>f.focus(),30)}
+function closeM(){$('#modal').classList.remove('on');$('#mbox').innerHTML='';mSubmit=null}
+let mSubmit=null,tT=null;
+function toast(m,err){const t=$('#toast');t.textContent=m;t.className='toast on'+(err?' err':'');clearTimeout(tT);tT=setTimeout(()=>t.className='toast'+(err?' err':''),2600)}
+function ask(msg,yes,label='Sí, continuar',danger=1){openM(`<h2>¿Confirmas?<button class="x" data-act="close">×</button></h2><p>${msg}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="close">No</button><button class="btn ${danger?'danger':'pri'}" data-act="yes">${esc(label)}</button></div>`);mSubmit=yes}
+function askPin(ok){openM(`<h2>Modo administrador<button class="x" data-act="close">×</button></h2><form id="pinF" class="f"><label for="pin">PIN</label><input class="in xl" id="pin" type="password" inputmode="numeric" autocomplete="off"><span class="note" id="pinE"></span><button class="btn pri big" type="submit" style="margin-top:8px">Entrar</button></form>`);mSubmit=()=>{if($('#pin').value===String(S.config.pin||'1234')){admin=true;closeM();toast('Modo administrador activo');ok&&ok();render()}else{$('#pinE').textContent='PIN incorrecto';$('#pin').value=''}}}
+function copy(txt,msg){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(msg||'Copiado')).catch(()=>{openM(`<h2>Copia el texto<button class="x" data-act="close">×</button></h2><textarea class="in" rows="12" style="font-family:monospace;font-size:13px">${esc(txt)}</textarea>`)})}
+
+function socioForm(c){c=c||{};openM(`<h2>${c.id?'Editar socio':'Nuevo socio'}<button class="x" data-act="close">×</button></h2><form id="socF" class="fg">
+ <div class="f" style="grid-column:1/-1"><label for="sN">Nombre completo *</label><input class="in" id="sN" required value="${esc(c.nombre)}"></div>
+ <div class="f"><label for="sT">Teléfono (WhatsApp)</label><input class="in" id="sT" inputmode="tel" value="${esc(c.telefono)}" placeholder="668 123 4567"></div>
+ <div class="f"><label for="sE">Correo</label><input class="in" id="sE" type="email" value="${esc(c.email)}"></div>
+ <div class="f"><label for="sB">Fecha de nacimiento</label><input class="in" id="sB" type="date" value="${esc(c.nacimiento)}"></div>
+ <div class="f"><label for="sU">Número de socio</label><input class="in" id="sU" inputmode="numeric" value="${esc(c.numero||nextNum())}"></div>
+ <div class="f"><label for="sX">Contacto de emergencia</label><input class="in" id="sX" value="${esc(c.emergencia)}" placeholder="Nombre y teléfono"></div>
+ ${c.id?`<div class="f"><label for="sV">Vence (ajuste manual)</label><input class="in" id="sV" type="date" value="${esc(c.vence)}"></div>`:''}
+ <div class="f" style="grid-column:1/-1"><label for="sO">Notas (lesiones, objetivos, horario)</label><textarea class="in" id="sO" rows="2">${esc(c.notas)}</textarea></div>
+ <div class="row" style="grid-column:1/-1;justify-content:flex-end">${c.id&&admin?`<button type="button" class="btn danger" data-act="delSocio" data-id="${esc(c.id)}">Eliminar</button>`:''}<button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn pri" type="submit">${c.id?'Guardar':'Registrar y cobrar'}</button></div></form>`);
+ mSubmit=()=>{const nom=$('#sN').value.trim();if(!nom)return;const n=parseInt($('#sU').value)||nextNum();if(S.clientes.some(x=>+x.numero===n&&x.id!==c.id))return toast('El número '+n+' ya lo tiene otro socio',1);
+  const o={...c,id:c.id||uid(),nombre:nom,telefono:$('#sT').value.trim(),email:$('#sE').value.trim(),nacimiento:$('#sB').value,numero:n,emergencia:$('#sX').value.trim(),notas:$('#sO').value.trim(),alta:c.alta||today(),vence:c.id?($('#sV').value||''):(c.vence||'')};
+  put('clientes',o);closeM();if(!c.id){cartCli=o.id;posCliQ='';toast(cart.length?'Socio registrado y seleccionado. Ya puedes cobrar.':'Socio registrado. Agrega su membresía.');go(tab==='suplementos'?'suplementos':'cobrar')}else{toast('Socio actualizado');verSocio(o.id)}}}
+const nextNum=()=>Math.max(0,...S.clientes.map(c=>+c.numero||0))+1;
+
+function verSocio(id){const c=find('clientes',id);if(!c)return;const e=estado(c);
+ const pagos=S.ventas.filter(v=>v.clienteId===id).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ const as=S.asistencias.filter(a=>a.clienteId===id).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ const wl=waLink(c,waMsg(c));
+ openM(`<h2><span>${esc(c.nombre)}</span><button class="x" data-act="close">×</button></h2>
+ <div class="row" style="margin-bottom:12px"><span class="pill ${e.k}">${esc(e.t)}</span><span class="note">Socio #${esc(c.numero)} · desde ${fdate(c.alta)}</span></div>
+ <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><div class="kpi"><span>Plan</span><b style="font-size:18px">${esc(c.planNombre||'—')}</b></div><div class="kpi"><span>Vence</span><b style="font-size:18px">${fdate(c.vence)}</b></div><div class="kpi"><span>Visitas 30 días</span><b style="font-size:18px">${as.filter(a=>a.fecha>=addDays(today(),-30)).length}</b></div></div>
+ <div class="note" style="display:grid;gap:2px;margin-bottom:12px">${c.telefono?'<span>Tel: '+esc(c.telefono)+'</span>':''}${c.email?'<span>Correo: '+esc(c.email)+'</span>':''}${c.nacimiento?'<span>Nacimiento: '+fdate(c.nacimiento)+'</span>':''}${c.emergencia?'<span>Emergencia: '+esc(c.emergencia)+'</span>':''}${c.notas?'<span>Notas: '+esc(c.notas)+'</span>':''}</div>
+ <div class="row" style="margin-bottom:16px"><button class="btn pri" data-act="renovar" data-id="${esc(c.id)}">Cobrar / renovar</button><button class="btn" data-act="entrada" data-id="${esc(c.id)}" ${e.k==='venc'||e.k==='sin'?'data-force="1"':''}>Registrar entrada</button>${wl?`<a class="btn" href="${esc(wl)}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="btn ghost" data-act="editSocio" data-id="${esc(c.id)}">Editar</button></div>
+ <h3 style="font-size:16px;margin-bottom:6px">Pagos</h3><div class="list" style="margin-bottom:14px">${pagos.slice(0,20).map(v=>`<div class="li"><div class="tx"><b>${esc(v.items.map(i=>i.nombre).join(', '))}</b><small>${fdate(v.fecha)} · folio ${esc(v.folio)} · ${esc(v.metodo)}${v.cancelada?' · CANCELADA':''}</small></div><b class="num">${money(v.total)}</b></div>`).join('')||'<div class="empty">Sin pagos registrados.</div>'}</div>
+ <h3 style="font-size:16px;margin-bottom:6px">Últimas entradas</h3><div class="note">${as.slice(0,12).map(a=>fshort(a.fecha)+' '+esc(a.hora)).join(' · ')||'Sin entradas.'}</div>`)}
+
+function planForm(p){p=p||{};const u=+p.meses>0?'meses':+p.dias>0?'dias':'ninguna';const n=+p.meses>0?p.meses:+p.dias>0?p.dias:1;
+ openM(`<h2>${p.id?'Editar plan':'Nuevo plan'}<button class="x" data-act="close">×</button></h2><form id="planF" class="fg">
+ <div class="f" style="grid-column:1/-1"><label for="pN">Nombre *</label><input class="in" id="pN" required value="${esc(p.nombre)}" placeholder="Mensualidad"></div>
+ <div class="f"><label for="pP">Precio $ *</label><input class="in" id="pP" inputmode="decimal" required value="${esc(p.precio)}"></div>
+ <div class="f"><label for="pO">Orden en pantalla</label><input class="in" id="pO" inputmode="numeric" value="${esc(p.orden||'')}"></div>
+ <div class="f"><label for="pC">Duración</label><input class="in" id="pC" inputmode="numeric" value="${esc(n)}"></div>
+ <div class="f"><label for="pU">Unidad</label><select class="in" id="pU"><option value="dias" ${u==='dias'?'selected':''}>Días</option><option value="meses" ${u==='meses'?'selected':''}>Meses</option><option value="ninguna" ${u==='ninguna'?'selected':''}>Cargo único (no cambia vencimiento)</option></select></div>
+ <div class="row" style="grid-column:1/-1;justify-content:flex-end">${p.id?`<button type="button" class="btn danger" data-act="delPlan" data-id="${esc(p.id)}">Eliminar</button>`:''}<button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></form>`);
+ mSubmit=()=>{const un=$('#pU').value,c=Math.max(1,parseInt($('#pC').value)||1);put('planes',{...p,id:p.id||uid(),nombre:$('#pN').value.trim(),precio:num($('#pP').value),orden:parseInt($('#pO').value)||0,dias:un==='dias'?c:0,meses:un==='meses'?c:0});closeM();toast('Plan guardado')}}
+
+function prodForm(p){p=p||{};openM(`<h2>${p.id?'Editar producto':'Nuevo producto'}<button class="x" data-act="close">×</button></h2><form id="prodF" class="fg">
+ <div class="f" style="grid-column:1/-1"><label for="rN">Nombre *</label><input class="in" id="rN" required value="${esc(p.nombre)}"></div>
+ <div class="f"><label for="rC">Categoría</label><input class="in" id="rC" list="cats" value="${esc(p.categoria)}" placeholder="Bebidas, Suplementos…"><datalist id="cats">${[...new Set(S.productos.map(x=>x.categoria).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+ <div class="f"><label for="rP">Precio de venta $ *</label><input class="in" id="rP" inputmode="decimal" required value="${esc(p.precio)}"></div>
+ <div class="f"><label for="rK">Costo $</label><input class="in" id="rK" inputmode="decimal" value="${esc(p.costo)}"></div>
+ <div class="f"><label for="rS">Stock actual</label><input class="in" id="rS" inputmode="numeric" value="${esc(p.stock??0)}"></div>
+ <div class="f"><label for="rM">Avisar cuando queden</label><input class="in" id="rM" inputmode="numeric" value="${esc(p.minimo??3)}"></div>
+ <div class="row" style="grid-column:1/-1;justify-content:flex-end">${p.id&&admin?`<button type="button" class="btn danger" data-act="delProd" data-id="${esc(p.id)}">Eliminar</button>`:''}<button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></form>`);
+ mSubmit=()=>{put('productos',{...p,id:p.id||uid(),nombre:$('#rN').value.trim(),categoria:$('#rC').value.trim(),precio:num($('#rP').value),costo:num($('#rK').value),stock:parseInt($('#rS').value)||0,minimo:parseInt($('#rM').value)||0});closeM();toast('Producto guardado')}}
+
+function supForm(p){p=p||{sup:true};openM(`<h2>${p.id?'Editar suplemento':'Nuevo suplemento'}<button class="x" data-act="close">×</button></h2><form id="supF" class="fg">
+ <div class="f"><label for="uC">Tipo *</label><select class="in" id="uC">${SUPCATS.map(c=>`<option ${p.categoria===c?'selected':''}>${c}</option>`).join('')}</select></div>
+ <div class="f"><label for="uM">Marca</label><input class="in" id="uM" value="${esc(p.marca)}" placeholder="Optimum Nutrition, Birdman…"></div>
+ <div class="f" style="grid-column:1/-1"><label for="uN">Producto *</label><input class="in" id="uN" required value="${esc(p.nombre)}" placeholder="Whey Gold Standard"></div>
+ <div class="f"><label for="uS">Sabor</label><input class="in" id="uS" value="${esc(p.sabor)}" placeholder="Chocolate"></div>
+ <div class="f"><label for="uP">Presentación</label><input class="in" id="uP" value="${esc(p.presentacion)}" placeholder="2 lb, 300 g, 60 cápsulas"></div>
+ <div class="f"><label for="uV">Precio del envase $ *</label><input class="in" id="uV" inputmode="decimal" required value="${esc(p.precio)}"></div>
+ <div class="f"><label for="uK">Costo $</label><input class="in" id="uK" inputmode="decimal" value="${esc(p.costo)}"></div>
+ <div class="f"><label for="uT">Envases en stock</label><input class="in" id="uT" inputmode="numeric" value="${esc(p.stock??0)}"></div>
+ <div class="f"><label for="uMi">Avisar cuando queden</label><input class="in" id="uMi" inputmode="numeric" value="${esc(p.minimo??2)}"></div>
+ <div class="f"><label for="uCa">Caducidad</label><input class="in" id="uCa" type="date" value="${esc(p.caducidad)}"></div>
+ <div class="f"><label for="uPo">Porciones por envase</label><input class="in" id="uPo" inputmode="numeric" value="${esc(p.porciones||'')}"></div>
+ <div class="f"><label for="uSc">Precio por scoop $ (opcional)</label><input class="in" id="uSc" inputmode="decimal" value="${esc(p.precioScoop||'')}" placeholder="Para vender por servicio"></div>
+ <p class="note" style="grid-column:1/-1;margin:0">Si pones precio por scoop y porciones, podrás vender servicios sueltos: el sistema abre un envase del stock y va descontando los scoops.</p>
+ <div class="row" style="grid-column:1/-1;justify-content:flex-end">${p.id&&admin?`<button type="button" class="btn danger" data-act="delProd" data-id="${esc(p.id)}">Eliminar</button>`:''}<button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn pri" type="submit">Guardar</button></div></form>`);
+ mSubmit=()=>{const sc=num($('#uSc').value),po=parseInt($('#uPo').value)||0;if(sc>0&&!po)return toast('Indica las porciones por envase para vender por scoop',1);
+  put('productos',{...p,sup:true,categoria:$('#uC').value,marca:$('#uM').value.trim(),nombre:$('#uN').value.trim(),sabor:$('#uS').value.trim(),presentacion:$('#uP').value.trim(),precio:num($('#uV').value),costo:num($('#uK').value),stock:parseInt($('#uT').value)||0,minimo:parseInt($('#uMi').value)||0,caducidad:$('#uCa').value,porciones:po,precioScoop:sc,scoopsRest:+p.scoopsRest||0,id:p.id||uid()});closeM();toast('Suplemento guardado')}}
+function showTicket(v){const tx=ticketText(v);const c=v.clienteId&&find('clientes',v.clienteId);const wl=c?waLink(c,tx):'';
+ openM(`<h2>${v.cancelada?'Venta cancelada':'Venta registrada'}<button class="x" data-act="close">×</button></h2><div class="ticket">
+ <div style="text-align:center"><b>${esc(S.config.nombre||'CIMA Training')}</b><br>Folio ${esc(v.folio)} · ${fdate(v.fecha)} ${esc(v.hora)}</div><hr>
+ <div>Cliente: ${esc(v.clienteNombre)}</div><hr>
+ ${v.items.map(i=>`<div class="tr2"><span>${i.cant>1?i.cant+' × ':''}${esc(i.nombre)}${i.hasta?'<br><small>Vigencia '+fdate(i.desde)+' – '+fdate(i.hasta)+'</small>':''}</span><span>${money(i.precio*i.cant)}</span></div>`).join('')}<hr>
+ ${v.descuento?`<div class="tr2"><span>Descuento</span><span>−${money(v.descuento)}</span></div>`:''}
+ <div class="tr2"><b>TOTAL</b><b>${money(v.total)}</b></div><div class="tr2"><span>Pago (${esc(v.metodo)})</span><span>${money(v.recibido)}</span></div>${v.cambio?`<div class="tr2"><span>Cambio</span><span>${money(v.cambio)}</span></div>`:''}
+ <hr><div style="text-align:center">¡Gracias por entrenar con nosotros!</div></div>
+ <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" data-act="copyTicket" data-id="${esc(v.id)}">Copiar ticket</button>${wl?`<a class="btn" href="${esc(wl)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`:''}<button class="btn pri" data-act="close">Listo</button></div>`)}
+function ticketText(v){return [S.config.nombre||'CIMA Training','Folio '+v.folio+' · '+fdate(v.fecha)+' '+v.hora,'Cliente: '+v.clienteNombre,'---',...v.items.map(i=>(i.cant>1?i.cant+' x ':'')+i.nombre+'  '+money(i.precio*i.cant)+(i.hasta?'\n  Vigencia '+fdate(i.desde)+' - '+fdate(i.hasta):'')),'---',(v.descuento?'Descuento -'+money(v.descuento)+'\n':'')+'TOTAL '+money(v.total)+' ('+v.metodo+')'].join('\n')}
+
+/* ---------- acciones ---------- */
+function registrarEntrada(id,force){const c=find('clientes',id);if(!c)return;const t=today();
+ const doIt=()=>{put('asistencias',{id:uid(),clienteId:c.id,nombre:c.nombre,fecha:t,hora:nowH(),ts:Date.now(),forzado:!!force});closeM();toast('Entrada registrada: '+c.nombre);accQ='';accSel=null;render()};
+ if(S.asistencias.some(a=>a.clienteId===id&&a.fecha===t))ask(esc(c.nombre)+' ya registró entrada hoy. ¿Registrar otra?',doIt,'Registrar otra',0);else doIt()}
+function addPlan(id){const p=find('planes',id);if(!p)return;const tiempo=esTiempo(p);if(tiempo){const old=cart.find(i=>i.tipo==='plan'&&i.tiempo);if(old&&old.refId===id)return toast(p.nombre+' ya está en el ticket');if(old)toast('Se cambió '+old.nombre+' por '+p.nombre);cart=cart.filter(i=>!(i.tipo==='plan'&&i.tiempo))}else if(cart.some(i=>i.refId===id))return toast('Ese cargo ya está en el ticket');cart.push({tipo:'plan',refId:p.id,nombre:p.nombre,precio:+p.precio||0,cant:1,tiempo});render()}
+function envLibres(p){const sc=(cart.find(i=>i.tipo==='scoop'&&i.refId===p.id)||{cant:0}).cant;const po=+p.porciones||0;const need=po?Math.max(0,Math.ceil((sc-(+p.scoopsRest||0))/po)):0;return (+p.stock||0)-need}
+function addProd(id){const p=find('productos',id);if(!p)return;const it=cart.find(i=>i.tipo==='producto'&&i.refId===id);const st=envLibres(p);if((it?it.cant:0)+1>st)return toast(st>0?'Solo hay '+st+' disponibles':'No hay piezas disponibles',1);if(it)it.cant++;else cart.push({tipo:'producto',refId:id,nombre:pName(p),precio:+p.precio||0,cant:1,sup:!!p.sup});render()}
+function addScoop(id){const p=find('productos',id);if(!p)return;const it=cart.find(i=>i.tipo==='scoop'&&i.refId===id);const av=scoopsDisp(p)-(cart.some(i=>i.tipo==='producto'&&i.refId===id)?(cart.find(i=>i.tipo==='producto'&&i.refId===id).cant*(+p.porciones||0)):0);if((it?it.cant:0)+1>av)return toast('No quedan scoops disponibles',1);if(it)it.cant++;else cart.push({tipo:'scoop',refId:id,nombre:'Scoop '+pName(p),precio:+p.precioScoop||0,cant:1,sup:true});render()}
+function needsSocio(i){if(i.tipo!=='plan')return false;const p=find('planes',i.refId);if(!p)return false;if(esTiempo(p))return !(+p.dias===1&&!+p.meses);return /inscrip/i.test(p.nombre)}
+function pickSocio(msg){const q0=posCliQ;openM(`<h2>¿A quién se le cobra?<button class="x" data-act="close">×</button></h2><p class="note" style="margin:-6px 0 14px">${esc(msg)}</p><input class="in" id="pkQ" placeholder="Nombre, número de socio o teléfono" value="${esc(q0)}" autocomplete="off"><div id="pkR" class="list" style="margin:10px 0 14px;max-height:340px;overflow:auto"></div><button class="btn pri" style="width:100%" data-act="nuevoSocio">+ Registrar nuevo socio</button>`);pkDraw()}
+function pkDraw(){const el=$('#pkR');if(!el)return;const q=$('#pkQ').value;const r=q.trim()?buscaCli(q).slice(0,8):S.clientes.slice().sort((a,b)=>(+b.numero||0)-(+a.numero||0)).slice(0,6);el.innerHTML=r.map(c=>rowSocio(c,`<button class="btn sm pri" data-act="pickCli" data-id="${esc(c.id)}">Elegir</button>`)).join('')||'<div class="empty">Ningún socio coincide. Regístralo con el botón de abajo.</div>'}
+function cobrar(){
+ if(!cart.length)return;const cli=cartCli&&find('clientes',cartCli),T=totals();
+ if(!cli&&posCliQ.trim())return pickSocio('Escribiste “'+posCliQ.trim()+'” pero no elegiste al socio de la lista.');
+ for(const i of cart){if(needsSocio(i)&&!cli)return pickSocio('“'+i.nombre+'” necesita un socio para registrar su vigencia.');
+  if(i.tipo==='producto'){const p=find('productos',i.refId);if(!p||(+p.stock||0)<i.cant)return toast('Stock insuficiente de '+i.nombre,1)}
+  if(i.tipo==='scoop'){const p=find('productos',i.refId);const env=(cart.find(x=>x.tipo==='producto'&&x.refId===i.refId)||{cant:0}).cant;if(!p||scoopsDisp(p)-env*(+p.porciones||0)<i.cant)return toast('No alcanzan los scoops de '+i.nombre,1)}}
+ if(metodo==='efectivo'&&T.rec>0&&T.rec<T.total)return toast('El efectivo recibido no alcanza',1);
+ if(!insOk&&cli&&cart.some(i=>i.tipo==='plan'&&!i.tiempo)&&!cart.some(i=>i.tipo==='plan'&&i.tiempo)){const tp=S.planes.filter(esTiempo).sort((a,b)=>(+a.orden||0)-(+b.orden||0)||(+a.precio-+b.precio));return openM(`<h2>¿Sin mensualidad?<button class="x" data-act="close">×</button></h2><p style="margin:0 0 6px">Este cargo no incluye días de membresía, así que <b>${esc(cli.nombre)}</b> seguirá ${esc(estado(cli).k==='sin'?'sin membresía':estado(cli).k==='venc'?'vencido':'con su misma fecha de vencimiento')}.</p><p class="note" style="margin:0 0 14px">Elige el plan que también va a pagar:</p><div class="tiles" style="margin-bottom:16px">${tp.map(p=>`<button class="tile plan" data-act="insAdd" data-id="${esc(p.id)}"><b>${esc(p.nombre)}</b><small>${esc(planDur(p))}</small><span class="pr num">${money(p.precio)}</span></button>`).join('')}</div><button class="btn" style="width:100%" data-act="insOnly">Cobrar sin plan</button>`)}
+ insOk=false;
+ const items=cart.map(i=>{const o={tipo:i.tipo,refId:i.refId,nombre:i.nombre,precio:i.precio,cant:i.cant};if(i.sup)o.sup=true;if(i.tipo==='plan'&&i.tiempo&&cli){const p=find('planes',i.refId);const v=calcVig(cli,p);o.desde=v.desde;o.hasta=v.hasta;o.prevVence=cli.vence||'';o.prevPlan=cli.planNombre||''}return o});
+ const tp=items.find(x=>x.hasta);if(cli&&tp)put('clientes',{...cli,vence:tp.hasta,planId:tp.refId,planNombre:tp.nombre},1);
+ for(const i of items)if(i.tipo==='producto'){const p=find('productos',i.refId);put('productos',{...p,stock:(+p.stock||0)-i.cant},1)}
+ for(const i of items)if(i.tipo==='scoop'){const p={...find('productos',i.refId)};let n=i.cant,r=+p.scoopsRest||0,st=+p.stock||0;i.opened=0;while(n>0){if(r<=0&&st>0){st--;r=+p.porciones||0;i.opened++}const t=Math.min(n,r);r-=t;n-=t;if(!t)break}put('productos',{...p,stock:st,scoopsRest:r},1)}
+ const rec=metodo==='efectivo'?(T.rec>0?T.rec:T.total):T.total;
+ const v={id:uid(),folio:Math.max(0,...S.ventas.map(x=>+x.folio||0))+1,fecha:today(),hora:nowH(),ts:Date.now(),clienteId:cli?cli.id:'',clienteNombre:cli?cli.nombre:'Público general',items,subtotal:T.sub,descuento:T.d,total:T.total,metodo,recibido:rec,cambio:Math.max(0,rec-T.total),cancelada:false};
+ put('ventas',v);cart=[];cartCli=null;posCliQ='';descuento='';recibido='';metodo='efectivo';render();showTicket(v)}
+function cancelar(id){const v=find('ventas',id);if(!v)return;const go2=()=>{for(const i of v.items){if(i.hasta&&v.clienteId){const c=find('clientes',v.clienteId);if(c&&c.vence===i.hasta)put('clientes',{...c,vence:i.prevVence||'',planNombre:i.prevPlan||c.planNombre},1)}if(i.tipo==='producto'){const p=find('productos',i.refId);if(p)put('productos',{...p,stock:(+p.stock||0)+i.cant},1)}
+ if(i.tipo==='scoop'){const p=find('productos',i.refId);if(p){let r=(+p.scoopsRest||0)+i.cant,st=+p.stock||0;const po=+p.porciones||0;let o=+i.opened||0;while(o>0&&po&&r>=po){r-=po;st++;o--}put('productos',{...p,stock:st,scoopsRest:r},1)}}}put('ventas',{...v,cancelada:true,canceladaTs:Date.now()});closeM();toast('Venta '+v.folio+' cancelada')};
+ if(!admin)return askPin(()=>cancelar(id));ask('Se cancelará el folio '+esc(v.folio)+' por '+money(v.total)+'. Se regresa el stock y, si fue membresía, el vencimiento anterior del socio.',go2,'Cancelar venta')}
+function seed(){if(S.planes.length)return;[['Visita',60,1,0,2],['Semana',200,7,0,3],['Mensualidad',500,0,1,4],['Trimestre',1350,0,3,5],['Anual',4800,0,12,6]].forEach(([n,p,d,m,o])=>put('planes',{id:uid(),nombre:n,precio:p,dias:d,meses:m,orden:o},1));render();toast('Planes cargados. Ajusta los precios en Ajustes.')}
+
+const ACT={
+ tab:d=>go(d.t),close:()=>closeM(),yes:()=>{const f=mSubmit;f&&f()},
+ lock:()=>{if(admin){admin=false;if(tab==='finanzas'||tab==='ajustes')tab='inicio';render();toast('Modo recepción')}else askPin()},
+ homeAcc:()=>{accQ=$('#homeAcc').value;accSel=null;const s=accQ.trim();const m=S.clientes.find(c=>String(c.numero)===s);if(m)accSel=m.id;go('acceso')},
+ accSel:d=>{accSel=d.id;render()},entrada:d=>registrarEntrada(d.id,d.force),
+ delAs:d=>ask('¿Quitar esta entrada del registro?',()=>{del('asistencias',d.id);closeM()},'Quitar'),
+ renovar:d=>{closeM();cartCli=d.id;posCliQ='';cart=cart.filter(i=>!(i.tipo==='plan'&&i.tiempo));go('cobrar')},
+ nuevoSocio:()=>socioForm(),verSocio:d=>verSocio(d.id),editSocio:d=>socioForm(find('clientes',d.id)),
+ delSocio:d=>{const c=find('clientes',d.id);ask('Se eliminará a '+esc(c.nombre)+'. Sus ventas se conservan en finanzas.',()=>{del('clientes',d.id);closeM();toast('Socio eliminado')},'Eliminar')},
+ filtro:d=>{filtro=d.f;render()},
+ addPlan:d=>addPlan(d.id),addProd:d=>addProd(d.id),addScoop:d=>addScoop(d.id),supCat:d=>{supCat=d.c;render()},editSup:d=>supForm(d.id&&find('productos',d.id)),pickCli:d=>{cartCli=d.id;posCliQ='';if($('#modal').classList.contains('on')){closeM();const c=find('clientes',d.id);toast('Socio: '+(c?c.nombre:''))}render()},unpickCli:()=>{cartCli=null;render()},
+ qty:d=>{const i=cart[+d.k];if(!i)return;if(+d.d>0&&i.tipo==='scoop'){const p=find('productos',i.refId);const env=(cart.find(x=>x.tipo==='producto'&&x.refId===i.refId)||{cant:0}).cant;if(p&&i.cant+1>scoopsDisp(p)-env*(+p.porciones||0))return toast('No quedan más scoops',1);i.cant++;return render()}if(+d.d>0){const p=find('productos',i.refId);if(p&&i.cant+1>envLibres(p))return toast('Solo hay '+envLibres(p)+' disponibles',1)}i.cant+=+d.d;if(i.cant<=0)cart.splice(+d.k,1);render()},
+ rmItem:d=>{cart.splice(+d.k,1);render()},vaciar:()=>{cart=[];cartCli=null;descuento='';recibido='';render()},cobrar:()=>cobrar(),insAdd:d=>{closeM();addPlan(d.id);toast('Plan agregado. Revisa el ticket y cobra.')},insOnly:()=>{closeM();insOk=true;cobrar();insOk=false},
+ verTicket:d=>showTicket(find('ventas',d.id)),copyTicket:d=>copy(ticketText(find('ventas',d.id)),'Ticket copiado'),cancelar:d=>cancelar(d.id),
+ editProd:d=>{const p=d.id&&find('productos',d.id);p&&p.sup?supForm(p):prodForm(p)},delProd:d=>ask('¿Eliminar este producto?',()=>{del('productos',d.id);closeM()},'Eliminar'),
+ entradaStock:d=>{const p=find('productos',d.id);openM(`<h2>Entrada de mercancía<button class="x" data-act="close">×</button></h2><form id="stF" class="f"><label for="stN">¿Cuántas piezas de ${esc(pName(p))} llegaron?</label><input class="in xl" id="stN" inputmode="numeric"><span class="note">Stock actual: ${+p.stock||0}</span><button class="btn pri big" type="submit">Sumar al stock</button></form>`);mSubmit=()=>{const n=parseInt($('#stN').value)||0;if(!n)return;const cur=find('productos',d.id);put('productos',{...cur,stock:(+cur.stock||0)+n});closeM();toast('Stock actualizado')}},
+ editPlan:d=>planForm(d.id&&find('planes',d.id)),delPlan:d=>ask('¿Eliminar este plan? Los socios que lo tienen conservan su vencimiento.',()=>{del('planes',d.id);closeM()},'Eliminar'),
+ seed:()=>seed(),per:d=>{per=d.p;render()},
+ csv:()=>{const [a,b]=rango();const rows=[['folio','fecha','hora','cliente','concepto','metodo','descuento','total','estado']].concat(S.ventas.filter(v=>v.fecha>=a&&v.fecha<=b).sort((x,y)=>(x.ts||0)-(y.ts||0)).map(v=>[v.folio,v.fecha,v.hora,v.clienteNombre,v.items.map(i=>i.nombre+(i.cant>1?' x'+i.cant:'')).join(' + '),v.metodo,v.descuento||0,v.total,v.cancelada?'cancelada':'ok']));copy(rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'CSV copiado: pégalo en Excel o Sheets')},
+ resetDemo:()=>ask('Se borrará todo lo que hiciste y se cargarán de nuevo los datos de ejemplo.',()=>{try{localStorage.removeItem(LK)}catch(e){}seedDemo();loadLocal();cart=[];cartCli=null;closeM();go('inicio')},'Reiniciar',0),
+ backup:()=>{const o={};for(const k of COLS)o[k]=S[k];copy(JSON.stringify(o),'Respaldo copiado')}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;if(t.tagName==='A')return;e.preventDefault();const f=ACT[t.dataset.act];f&&f(t.dataset,t)});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeM()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='cfgF'){put('config',{...S.config,id:'main',nombre:$('#cfN').value.trim()||'CIMA Training',pin:$('#cfP').value.trim()||'1234',msg:$('#cfM').value});toast('Ajustes guardados');return}const f=mSubmit;f&&f()});
+document.addEventListener('input',e=>{const t=e.target,v=t.value;switch(t.id){
+ case'acc':accQ=v;accSel=null;$('#accRes').innerHTML=accResults();$('#accCard').innerHTML='';break;
+ case'q':q=v;$('#socList').innerHTML=socTable();break;
+ case'posQ':posQ=v;$('#catP').innerHTML=catProds();break;
+ case'posCli':posCliQ=v;$('#posCliRes').innerHTML=cliDrop();break;
+ case'invQ':invQ=v;$('#invList').innerHTML=invTable();break;
+ case'supQ':supQ=v;$('#supList').innerHTML=supGrid();break;
+ case'pkQ':pkDraw();break;
+ case'desc':descuento=v;refreshTot();break;case'rec':recibido=v;refreshTot();break;}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='met'){metodo=t.value;render()}if(t.id==='cD'){cDesde=t.value;render()}if(t.id==='cH'){cHasta=t.value;render()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
+ if(t.id==='acc'){e.preventDefault();const s=accQ.trim();const m=S.clientes.find(c=>String(c.numero)===s)||S.clientes.find(c=>norm(c.nombre).includes(norm(s))||String(c.telefono||'').includes(s));if(m&&s){if(accSel===m.id){const e2=estado(m);if(e2.k==='act'||e2.k==='pronto')registrarEntrada(m.id)}else{accSel=m.id;$('#accRes').innerHTML='';$('#accCard').innerHTML=accCard()}}}
+ if(t.id==='homeAcc'){e.preventDefault();ACT.homeAcc()}
+ if(t.id==='posCli'||t.id==='pkQ'){e.preventDefault();const r=buscaCli(t.value);if(r.length){ACT.pickCli({id:r[0].id})}else toast('Ningún socio coincide',1)}});
+function refreshTot(){const T=totals();const b=$('#totBox');if(!b)return;const tmp=document.createElement('div');tmp.innerHTML=ticketBox();$('#totBox').innerHTML=tmp.querySelector('#totBox').innerHTML;const c=$('#cambio'),c2=tmp.querySelector('#cambio');if(c&&c2)c.innerHTML=c2.innerHTML;const btn=document.querySelector('[data-act="cobrar"]');if(btn)btn.textContent='Cobrar '+money(T.total)}
+window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&&V[t])go(t)});
+
+/* ---------- datos ---------- */
+function seedDemo(){try{if(!localStorage.getItem(LK)){// Datos de ejemplo para la grabación (ficticios)
+(() => {
+  const pad = n => String(n).padStart(2, '0');
+  const ds = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const T = new Date(); T.setHours(12, 0, 0, 0);
+  const add = n => { const d = new Date(T); d.setDate(d.getDate() + n); return ds(d); };
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const planes = [
+    { id: 'p2', nombre: 'Visita', precio: 60, dias: 1, meses: 0, orden: 2 },
+    { id: 'p3', nombre: 'Semana', precio: 200, dias: 7, meses: 0, orden: 3 },
+    { id: 'p4', nombre: 'Mensualidad', precio: 500, dias: 0, meses: 1, orden: 4 },
+    { id: 'p5', nombre: 'Trimestre', precio: 1350, dias: 0, meses: 3, orden: 5 },
+    { id: 'p6', nombre: 'Anual', precio: 4800, dias: 0, meses: 12, orden: 6 }];
+  const productos = [
+    { id: 'r1', nombre: 'Agua natural 1 L', categoria: 'Bebidas', precio: 20, costo: 9, stock: 34, minimo: 10 },
+    { id: 'r2', nombre: 'Bebida isotónica', categoria: 'Bebidas', precio: 35, costo: 18, stock: 6, minimo: 8 },
+    { id: 'r3', nombre: 'Toalla CIMA', categoria: 'Accesorios', precio: 150, costo: 70, stock: 12, minimo: 3 },
+    { id: 'r4', nombre: 'Guantes de entrenamiento', categoria: 'Accesorios', precio: 280, costo: 140, stock: 7, minimo: 2 },
+    { id: 's1', sup: true, categoria: 'Proteína', marca: 'Birdman', nombre: 'Falcon Protein', sabor: 'Chocolate', presentacion: '2 lb', precio: 899, costo: 620, stock: 5, minimo: 2, caducidad: add(240), porciones: 30, precioScoop: 35, scoopsRest: 12 },
+    { id: 's2', sup: true, categoria: 'Proteína', marca: 'Optimum Nutrition', nombre: 'Whey Gold Standard', sabor: 'Vainilla', presentacion: '5 lb', precio: 1890, costo: 1350, stock: 3, minimo: 1, caducidad: add(300), porciones: 74, precioScoop: 40, scoopsRest: 0 },
+    { id: 's3', sup: true, categoria: 'Creatina', marca: 'Muscletech', nombre: 'Creatina monohidratada', sabor: '', presentacion: '400 g', precio: 650, costo: 420, stock: 4, minimo: 2, caducidad: add(400), porciones: 80, precioScoop: 0 },
+    { id: 's4', sup: true, categoria: 'Pre-entreno', marca: 'Cellucor', nombre: 'C4 Original', sabor: 'Fruit punch', presentacion: '30 servicios', precio: 790, costo: 520, stock: 2, minimo: 2, caducidad: add(45), porciones: 30, precioScoop: 30, scoopsRest: 18 },
+    { id: 's5', sup: true, categoria: 'Aminoácidos', marca: 'Scivation', nombre: 'Xtend BCAA', sabor: 'Mango', presentacion: '30 servicios', precio: 720, costo: 480, stock: 3, minimo: 1, caducidad: add(500), porciones: 30, precioScoop: 0 },
+    { id: 's6', sup: true, categoria: 'Barras y snacks', marca: 'Quest', nombre: 'Barra proteica', sabor: 'Cookies & cream', presentacion: '60 g', precio: 55, costo: 32, stock: 18, minimo: 6, caducidad: add(120), porciones: 0, precioScoop: 0 }];
+  const nombres = ['Ana Sofía López', 'Carlos Ramírez', 'Valeria Gutiérrez', 'Diego Castro', 'Mariana Félix', 'Luis Ángel Soto', 'Fernanda Inzunza', 'Jorge Armenta', 'Paola Valenzuela', 'Ricardo Leyva', 'Daniela Bojórquez', 'Héctor Camacho', 'Alejandra Urías', 'Iván Montoya', 'Karla Lugo', 'Emilio Rubio', 'Sofía Cota', 'Andrés Beltrán', 'Ximena Zazueta', 'Rafael Quintero', 'Regina Osuna', 'Manuel Gastélum', 'Camila Verdugo', 'Óscar Peraza'];
+  const offs = [24, 18, 3, 12, 27, 6, 1, -4, 15, 22, 9, -12, 30, 5, 2, -2, 19, 11, -20, 26, 8, 0, 14, null];
+  const clientes = nombres.map((n, i) => ({
+    id: 'c' + (i + 1), numero: i + 1, nombre: n, telefono: '668' + String(1000000 + Math.floor(rnd() * 8999999)),
+    email: '', nacimiento: i === 4 ? '1996' + ds(T).slice(4) : '199' + (i % 9) + '-0' + (1 + i % 9) + '-1' + (i % 9),
+    emergencia: '', notas: i === 3 ? 'Lesión de rodilla: evitar sentadilla profunda' : '', alta: add(-200 + i * 6),
+    vence: offs[i] === null ? '' : add(offs[i]), planId: offs[i] === null ? '' : (i % 5 === 0 ? 'p5' : 'p4'), planNombre: offs[i] === null ? '' : (i % 5 === 0 ? 'Trimestre' : 'Mensualidad')
+  }));
+  const ventas = []; let folio = 1; const metodos = ['efectivo', 'efectivo', 'tarjeta', 'transferencia'];
+  for (let d = -40; d <= 0; d++) {
+    const n = d === 0 ? 6 : 3 + Math.floor(rnd() * 6);
+    for (let k = 0; k < n; k++) {
+      const c = pick(clientes), r = rnd(); let items;
+      if (r < 0.45) items = [{ tipo: 'plan', refId: 'p4', nombre: 'Mensualidad', precio: 500, cant: 1 }];
+      else if (r < 0.55) items = [{ tipo: 'plan', refId: 'p5', nombre: 'Trimestre', precio: 1350, cant: 1 }];
+      else if (r < 0.65) items = [{ tipo: 'plan', refId: 'p2', nombre: 'Visita', precio: 60, cant: 1 }];
+      else if (r < 0.85) { const s = pick(productos.filter(p => p.sup)); items = [s.precioScoop && rnd() < .6 ? { tipo: 'scoop', refId: s.id, nombre: 'Scoop ' + s.marca + ' ' + s.nombre, precio: s.precioScoop, cant: 1 + Math.floor(rnd() * 2), sup: true } : { tipo: 'producto', refId: s.id, nombre: s.marca + ' ' + s.nombre, precio: s.precio, cant: 1, sup: true }]; }
+      else { const p = pick(productos.filter(p => !p.sup)); items = [{ tipo: 'producto', refId: p.id, nombre: p.nombre, precio: p.precio, cant: 1 + Math.floor(rnd() * 2) }]; }
+      const total = items.reduce((s, i) => s + i.precio * i.cant, 0);
+      const h = 6 + Math.floor(rnd() * 14), m = Math.floor(rnd() * 60);
+      const anon = items[0].tipo !== 'plan' && rnd() < .5;
+      const dt = new Date(T); dt.setDate(dt.getDate() + d); dt.setHours(d === 0 ? Math.min(h, 17) : h, m);
+      ventas.push({ id: 'v' + folio, folio: folio++, fecha: add(d), hora: pad(dt.getHours()) + ':' + pad(m), ts: dt.getTime(), clienteId: anon ? '' : c.id, clienteNombre: anon ? 'Público general' : c.nombre, items, subtotal: total, descuento: 0, total, metodo: pick(metodos), recibido: total, cambio: 0, cancelada: false });
+    }
+  }
+  const asistencias = []; let a = 1;
+  for (let d = -30; d <= 0; d++) {
+    const act = clientes.filter(c => c.vence && c.vence >= add(d));
+    const n = d === 0 ? 11 : 8 + Math.floor(rnd() * 8);
+    for (let k = 0; k < n && act.length; k++) {
+      const c = pick(act); const h = 6 + Math.floor(rnd() * (d === 0 ? 11 : 15)), m = Math.floor(rnd() * 60);
+      const dt = new Date(T); dt.setDate(dt.getDate() + d); dt.setHours(h, m);
+      asistencias.push({ id: 'a' + a++, clienteId: c.id, nombre: c.nombre, fecha: add(d), hora: pad(h) + ':' + pad(m), ts: dt.getTime(), forzado: false });
+    }
+  }
+  const config = { id: 'main', pin: '1234', nombre: 'CIMA Training', msg: 'Hola {nombre}, te saludamos de CIMA Training. Tu membresía vence el {fecha}. ¡Te esperamos para renovar!' };
+  localStorage.setItem('cima-gym-demo-v2', JSON.stringify({ clientes, ventas, asistencias, productos, planes, config }));
+})();
+}}catch(e){}}
+async function connect(){seedDemo();mode='local';loadLocal();render();return;
+ const fallback=()=>{if(mode==='wait'){mode='local';loadLocal();render()}};
+ const timer=setTimeout(()=>{if(mode==='wait'){fallback();toast('Sin conexión a la nube: trabajando en este dispositivo',1)}},12000);
+ if(!(window.claude&&window.claude.use)){clearTimeout(timer);fallback();return}
+ try{db=await window.claude.use('db')}catch(e){db=null}
+ if(!db){clearTimeout(timer);fallback();return}
+ if(mode==='local'){toast('Conectado a la nube. Recarga para sincronizar.');return}
+ const cut=addDays(today(),-400);
+ for(const c of COLS){let ref=db.collection(c);if(c==='ventas'||c==='asistencias')ref=ref.where('fecha','>=',cut);
+  ref.onSnapshot(snap=>{const arr=snap.docs.map(d=>({...d.data()}));if(c==='config'){const m=arr.find(x=>x.id==='main');if(m)S.config={...S.config,...m}}else S[c]=arr;
+   loaded.add(c);if(mode==='wait'&&loaded.size===COLS.length){clearTimeout(timer);mode='cloud'}if(mode==='cloud')render()},
+  err=>{clearTimeout(timer);if(mode==='wait'){mode='local';loadLocal();render();toast('No se pudo leer la nube: '+(err&&err.message||''),1)}})}
+}
+render();connect();
 }
 </script>
 </body>
